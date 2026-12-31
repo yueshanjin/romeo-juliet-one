@@ -1,0 +1,24 @@
+name: Copy verified public simulator assets
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Reuse only files matching the release manifest
+        run: |
+          set -euo pipefail
+          seed="$RUNNER_TEMP/flight-assets"
+          git init -q "$seed"
+          git -C "$seed" fetch -q --depth=1 https://github.com/yueshanjin/robertjin.com.git 3b494d279c6fe69a7438a1957b3fb2757b9168b8
+          git -C "$seed" checkout -q --detach FETCH_HEAD
+          cut -c 67- .github/assets.sha256 | rsync -rt --files-from=- "$seed/" ./
+          sha256sum --quiet -c .github/assets.sha256
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .
+          git commit -qm 'Publish verified simulator models, photography and audio'
+          git push origin HEAD:main
