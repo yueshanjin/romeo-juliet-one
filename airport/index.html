@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.svg"><title>Romeo Juliet One · 从驾驶舱看 09L · RJ Airport 更新日志</title>
+<meta name="description" content="747-8 驾驶舱的分区灯光、雨刷、双 CDU、滑行与落地试听、16 个机型的舱内画面、辅助进近与机场光影。">
+<style>
+:root{color-scheme:dark;--paper:#f6f1e8;--ink:#0d1924;--muted:#b0bfc8;--gold:#efbf71}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+main,header,footer{width:min(1096px,91vw);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:23px 0;border-bottom:1px solid #34424d}
+a{color:var(--gold);text-underline-offset:5px;text-decoration-thickness:1px}a:hover{color:#fff}header a{text-decoration:none}header strong,small,figcaption,footer{font:600 12px/1.65 ui-monospace,monospace;letter-spacing:.08em}
+small{color:var(--gold)}h1,h2{margin:0;line-height:1.24;font-weight:620;letter-spacing:-.025em;text-wrap:balance}h1{font-size:clamp(36px,6.7vw,76px);margin:12px 0 20px}h2{font-size:clamp(24px,3.4vw,37px);margin:10px 0 20px}
+p{margin:0 0 14px;color:#ccdae2}b{color:var(--paper);font-weight:600}section{border-bottom:1px solid #34424d;padding:clamp(30px,5.3vw,62px) 0}
+figure{margin:0}figcaption{font-weight:450;font-size:12px;letter-spacing:.035em;color:var(--muted);margin-top:9px}
+img{display:block;width:100%;height:auto;background:#26313b}figure a{display:block}
+.lead p{max-width:42em;font-size:clamp(16px,2vw,20px);margin-bottom:28px}.pair{display:grid;grid-template-columns:1fr 1.38fr;align-items:center;gap:5%}.flip{grid-template-columns:1.38fr 1fr}.flip div{order:2}
+kbd{border:1px solid #577080;padding:2px 6px 3px;border-radius:4px;color:#fff;font:600 13px ui-monospace,monospace;white-space:nowrap}
+details{margin:18px 0 4px;font-size:14px}summary{cursor:pointer;color:var(--gold);margin-bottom:12px}
+nav{display:flex;gap:22px;flex-wrap:wrap}footer{color:var(--muted);padding:28px 0 48px}footer a{white-space:nowrap}
+@media(max-width:760px){.pair,.flip{display:flex;flex-direction:column;gap:15px}.flip div{order:0}.pair>*{width:100%}header strong,.date{font-size:10px}.lead{padding-top:38px}header{font-size:14px}}
+section{scroll-margin-top:12px}.compare{position:relative;isolation:isolate;aspect-ratio:1440/802;overflow:hidden}
+.compare img,.compare input{position:absolute;inset:0;width:100%;height:100%}.compare img:nth-child(2){clip-path:inset(0 calc(100% - var(--edge)) 0 0)}
+.compare input{opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}.compare i{position:absolute;left:var(--edge);top:0;height:100%;border-left:2px solid #fff9e4;filter:drop-shadow(0 1px 3px #0008)}
+.compare i:after{content:'‹ ›';position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);display:grid;place-content:center;width:37px;height:37px;border-radius:100%;font:700 21px/1 system-ui;white-space:pre;background:#fff9e4;color:#142030}
+.compare:focus-within{outline:3px solid var(--gold);outline-offset:3px}.diff figcaption{display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:center}
+.diff figcaption a{white-space:nowrap}.duo{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:28px}.duo figure{min-width:0}
+.chart{display:block;width:100%;background:#132432;fill:var(--muted);font:15px ui-monospace,monospace}
+.legend{color:var(--gold)}.explain{font-size:14px;color:var(--muted);margin:14px 0 0}
+@media(max-width:760px){.duo{grid-template-columns:1fr;gap:20px}.compare i:after{width:30px;height:30px;font-size:17px}nav{row-gap:8px}.diff figcaption{font-size:11px}}
+.seats{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 22px;max-width:975px}.seats a{color:#e6ecf1;background:#182838;padding:6px 12px;font-size:14px;line-height:1.6;border-radius:6px;text-decoration:none}.seats a:hover{box-shadow:0 0 0 1px #8897a7 inset}.seats a[aria-current]{color:#101e2c;background:var(--gold)}.seats a:focus-visible{outline:2px solid #fff;outline-offset:3px}#seat-caption{min-height:3.6em}
+@media(max-width:720px){.seats a{padding:5px 9px;font-size:13px}.seats{gap:5px}}
+.samples figure{padding:20px 22px;border:1px solid #354655;border-radius:12px;background:#132231}.samples audio{display:block;width:100%;margin:15px 0}.samples figcaption{line-height:1.8;letter-spacing:.025em}
+.replay-angles{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 22px;max-width:975px}.replay-angles a{color:#e6ecf1;background:#182838;padding:6px 12px;font-size:14px;line-height:1.6;border-radius:6px;text-decoration:none}.replay-angles a:hover{box-shadow:0 0 0 1px #8897a7 inset}.replay-angles a[aria-current]{color:#101e2c;background:var(--gold)}.replay-angles a:focus-visible{outline:2px solid #fff;outline-offset:3px}#seat-caption{min-height:3.6em}
+@media(max-width:720px){.replay-angles a{padding:5px 9px;font-size:13px}.replay-angles{gap:5px}}
+.duo video{display:block;width:100%;aspect-ratio:1440/802;background:#142838}
+</style>
+<header><strong>ROMEO JULIET ONE &nbsp; / &nbsp; FLIGHT LOG</strong><a href="/?fly">进入机场 ↗</a></header>
+<main>
+<section id="callsign">
+<small class="date">2026.12.31 &nbsp; / &nbsp; RJ1</small>
+<h2>Romeo Juliet One 独立上线</h2>
+<p>现在可以从 <a href="/">fly.robertjin.com</a> 直接进入飞行模拟。点 <b>Choose aircraft</b> 挑选机型、涂装和操控模式，或点 <b>First flight</b>，从国航 747-8 开始五步入门。飞行中点击左上角的金色 1 号机翼标志，随时回到起始页。</p>
+<p>新站会单独保存你的选择。首次访问时，请重新选择常用机型和操控模式。</p>
+</section>
+<section id="flightdeck" class="lead">
+<small class="date">2026.12.31 &nbsp; / &nbsp; 第六至二十三批 &nbsp; · &nbsp; FLIGHT DECK</small>
+<h1>从驾驶舱看 09L</h1>
+<p>在起飞页选好飞机，按 <kbd>V</kbd> 后连按两次 <kbd>1</kbd>，或在底部视角面板点 <b>11 Cockpit</b>。拖动环顾，滚轮或双指缩放，双击回正。按 <kbd>H</kbd> 隐藏界面，按 <kbd>V</kbd> 再按 <kbd>0</kbd> 回到默认的 Follow。</p>
+<nav><a href="/?fly">进入机场 ↗</a><a href="#first-flight">五步入门</a><a href="#school">飞行教程与三档操控</a><a href="#wings">翼尖凝结与雨雾</a><a href="#radio">无线电试听</a><a href="#turns">29L 塔台与转弯</a><a href="#charts748">747-8 电子航图</a><a href="#replay">两分钟即时回放</a><a href="#mcp748">747-8 遮光板与飞行指引</a><a href="#roof748">747-8 顶板与雨刷</a><a href="#cdu">747-8 中央操纵台</a><a href="#sound">滑行与接地试听</a><a href="#queen">747-8 左座</a><a href="#sky">晚霞与晴空</a><a href="#overhead">顶板与平视显示</a><a href="#pace">起降速度</a><a href="#pedestal">驾驶舱近景</a><a href="#beam">夜航与仪表</a><a href="#studio">JetZero 与 Overture</a><a href="#optics">起降与机场更新</a></nav>
+<div class="seats" aria-label="选择机型查看驾驶舱"><a href="notes/seat-app.jpg" data-caption="落日下的 09L。透过上层驾驶舱的风挡，能看到跑道左侧的四盏坡度指示灯。" aria-current="true">747-8</a><a href="notes/seat-b77w.jpg" data-caption="双发仪表与驾驶盘。短机身和长机身分别校准左座眼位。">777</a><a href="notes/seat-b787night.jpg" data-caption="夜间进近。透过平视显示器看跑道和飞行轨迹标记。">787-9</a><a href="notes/seat-a340.jpg" data-caption="侧杆布局、双主屏和中央四发显示。">A340</a><a href="notes/seat-a350.jpg" data-caption="主飞行和导航画面并排，外侧终端显示机场图。">A350</a><a href="notes/seat-a380.jpg" data-caption="午夜的宽风挡。红白眼位参考点位于中央风挡立柱上。">A380</a><a href="notes/seat-vc25.jpg" data-caption="上层座舱，用圆形仪表和数字显示组合呈现。">VC-25A</a><a href="notes/seat-concorde.jpg" data-caption="较窄的前风挡、机械式姿态仪和四列发动机表。">Concorde</a><a href="notes/seat-jetzero.jpg" data-caption="参考现有翼身融合机体推演的低位驾驶舱。">JetZero Z4</a><a href="notes/seat-boom.jpg" data-caption="从细长机鼻后方向前看，平视显示标出航向与飞行轨迹。">Overture</a><a href="notes/seat-airbusbwb.jpg" data-caption="翼身融合概念机。宽前窗和侧杆留出前方视野。">Airbus BWB</a><a href="notes/seat-vtol.jpg" data-caption="中置座位、短仪表台和下移的视线，便于观察近处地面。">VTOL</a><a href="notes/seat-darkstar.jpg" data-caption="中置驾驶杆、收窄的前窗与平视显示。">Darkstar</a><a href="notes/seat-aquaris.jpg" data-caption="中置光学显示与宽侧窗。">Aquaris</a><a href="notes/seat-xbow.jpg" data-caption="靠左的驾驶位与开阔的前窗。">X-Bow</a><a href="notes/seat-escursion.jpg" data-caption="独立座位与深色座舱罩边框。">Escursion</a></div>
+<figure><a id="seat-open" href="notes/seat-app.jpg"><img id="seat-image" fetchpriority="high" src="notes/seat-app.jpg" width="1440" height="802" alt="747-8 驾驶舱的 09L 进近画面"></a><figcaption id="seat-caption" aria-live="polite">747-8　·　落日下的 09L。透过上层驾驶舱的风挡，能看到跑道左侧的四盏坡度指示灯。</figcaption></figure>
+<div class="pair"><figure><a href="notes/seat-pan.jpg"><img loading="lazy" src="notes/seat-pan.jpg" width="1440" height="802" alt="747-8 右侧驾驶座、驾驶盘和推力手柄"></a><figcaption>747-8　·　向右看副驾驶席和推力手柄</figcaption></figure>
+<figure><a href="notes/seat-rain.jpg"><img loading="lazy" src="notes/seat-rain.jpg" width="1440" height="802" alt="雨中 787-9 的平视显示和雨刷"></a><figcaption>787-9　·　雨刷扫过风挡，清开水滴</figcaption></figure></div>
+<h2 style="margin-top:36px">沿着滑行线走一遍</h2>
+<p>在跑道上停稳后按 <kbd>T</kbd> 滑回机位。看导航屏上的洋红色路线，转弯时机场图会跟着机头旋转。起飞后按 <kbd>L</kbd> 进入辅助进近，留意电子主飞行显示上的航道和下滑偏差。收放起落架时，指示会跟随机构实际位置变化。</p>
+<p class="explain">画面来自模拟器。速度显示模拟地速，高度以机场道面为基准。驾驶舱根据现有机体尺寸与公开资料设计，仪表反映游戏状态，面板按键为建模细节。概念机及虚构机型采用推演布局。参考 <a href="https://www.boeing.com/commercial/787/by-design">Boeing 787</a>、<a href="https://www.aircraft.airbus.com/en/aircraft/a350">Airbus A350</a>、<a href="https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2022-04/Airbus-FAST_Special_A380-Nov16.pdf#page=48">Airbus A380</a> 和 <a href="https://boomsupersonic.com/news/boom-supersonic-accelerates-overture-and-engine-development-farnborough-airshow">Boom 飞行模拟器</a>。</p>
+</section>
+<section id="first-flight">
+<small class="date">2026.12.31 &nbsp; / &nbsp; 第二十三批 &nbsp; · &nbsp; FIRST FLIGHT</small>
+<h2>第一次摸到操纵杆</h2>
+<p><a href="/?fly&amp;firstFlight">打开五步入门</a>，点 <b>Start tutorial</b>。国航 747-8 已在 09L 对正，发动机已启动。按 <kbd>Enter</kbd> 开始滑跑，按住 <kbd>↓</kbd> 等机头抬起。离地后松手，按 <kbd>G</kbd> 收轮，轻点 <kbd>←</kbd> 或 <kbd>→</kbd> 转弯，松开后按 <kbd>L</kbd> 让 Easy 引导返场。</p>
+<div class="duo">
+<figure><a href="notes/first-roll.jpg"><img loading="lazy" src="notes/first-roll.jpg" width="1440" height="802" alt="01　·　从静止开始"></a><figcaption>01　·　从静止开始</figcaption></figure>
+<figure><a href="notes/first-up.jpg"><img loading="lazy" src="notes/first-up.jpg" width="1440" height="802" alt="03　·　确认离地，再收起落架"></a><figcaption>03　·　确认离地，再收起落架</figcaption></figure>
+</div>
+<p>提示跟着实际操作更新。触屏会标出起飞按钮、摇杆、起落架和 Places 的位置。中断起飞后，等飞机停下，点 <b>Retry 09L</b> 重试。点 <b>Skip</b> 随时退出，继续当前飞行。需要更多练习时按 <kbd>I</kbd> 打开完整教程。上次选过其他机型也能从这里练习，原来的机型和模式仍会保留在浏览器里。</p>
+<p><a href="/airport/tutorial.html">中文按键与分步练习</a> &nbsp; · &nbsp; <a href="#rain-clips">看 29L 雨天起降短片</a></p>
+</section>
+<section id="school">
+<small class="date">2026.12.31 &nbsp; / &nbsp; 第二十二批 &nbsp; · &nbsp; FLIGHT SCHOOL</small>
+<h2>第一次飞行，从 09L 开始</h2>
+<p><a href="/airport/tutorial.html">打开中文飞行教程</a>，或<a href="/?fly&amp;lesson&amp;flightMode=easy">直接进入练习</a>。在选机页勾选 Flight tutorial，选好机型和涂装。左上角会跟着启机、滑行、抬轮、收轮、转弯、进近和停靠逐步提示。按 I 可以重新打开教程，停稳后还可以换模式。</p>
+<p><b>Easy</b> 保留原来的按键和引导。<b>Medium</b> 让你分别操作油门和俯仰，松开对应按键后逐渐辅助。<b>Hard</b> 用 W 加油、S 收油，D 和 A 微调。松开油门键，手柄留在原位。按 ↓ 抬头、↑ 压低机头，← → 转向。加速、抬轮、返场减速、拉平和刹车都由你完成。L 只给跑道信息。</p>
+<div class="duo">
+<figure><a href="notes/school-climb.jpg"><img loading="lazy" src="notes/school-climb.jpg" width="1440" height="802" alt="747-8　·　Hard 抬轮后，油门保持在 100%"></a><figcaption>747-8　·　Hard 抬轮后，油门保持在 100%</figcaption></figure>
+<figure><a href="notes/school-deck.jpg"><img loading="lazy" src="notes/school-deck.jpg" width="1440" height="802" alt="747-8　·　收轮后切到驾驶舱，按 N 切换天气"></a><figcaption>747-8　·　收轮后切到驾驶舱，按 N 切换天气</figcaption></figure>
+</div>
+<p>想单练落地，在 Hard 选跑道并勾选 Start on final。下图是 09L 的一趟手动进近。接近跑道时逐渐收油，轻拉机头，接地后按住空格刹车。按 B 回看最后两分钟。</p>
+<div class="duo">
+<figure><a href="notes/school-flare.jpg"><img loading="lazy" src="notes/school-flare.jpg" width="1440" height="802" alt="09L　·　手动收油与拉平"></a><figcaption>09L　·　手动收油与拉平</figcaption></figure>
+<figure><a href="notes/school-review.jpg"><img loading="lazy" src="notes/school-review.jpg" width="1440" height="802" alt="回放　·　从 Follow 观察雨天加推"></a><figcaption>回放　·　从 Follow 观察雨天加推</figcaption></figure>
+</div>
+<p class="explain">固定翼共用三档操控，垂直起降机沿用悬停操控。根据机型定位出气口，补齐没有独立风扇节点的机型。缩小热扰动的波幅，让小尺度扰动与水雾分别运动。16 组机型与涂装在雨天离地时都能看到水雾和翼尖凝结。</p>
+</section>
+<section id="wings">
+<small class="date">2026.12.31 &nbsp; / &nbsp; 第二十一批 &nbsp; · &nbsp; IN THE RAIN</small>
+<h2>从抬轮到接地，追着翼尖看雨</h2>
+<p>在 29L 选国航 747-8，把天气切到雨天。滑跑时先看四台发动机下方。水雾贴着湿跑道向后铺开，机头抬起，两道白线从翼尖拉出。轮子离地后，水雾留在跑道上，翼尖的凝结仍会随飞机爬升一小段。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/wings-lift-new.jpg" width="1440" height="802" alt="29L　·　雨天离地更新后"><img loading="lazy" src="notes/wings-lift-old.jpg" width="1440" height="802" alt="29L　·　雨天离地更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比29L　·　雨天离地更新前后"></div>
+<figcaption><a href="notes/wings-lift-old.jpg">更新前</a><span>29L　·　雨天离地</span><a href="notes/wings-lift-new.jpg">更新后</a></figcaption>
+</figure>
+<p>沿下滑道进近，无需持续拉杆也能看到凝结。接地卸载后白线散去，反推把积水向跑道两边卷。按 <kbd>B</kbd> 打开回放，按空格暂停，再拖动时间条看两种变化。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/wings-flare-new.jpg" width="1440" height="802" alt="29L　·　拉平更新后"><img loading="lazy" src="notes/wings-flare-old.jpg" width="1440" height="802" alt="29L　·　拉平更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比29L　·　拉平更新前后"></div>
+<figcaption><a href="notes/wings-flare-old.jpg">更新前</a><span>29L　·　拉平</span><a href="notes/wings-flare-new.jpg">更新后</a></figcaption>
+</figure>
+<div class="duo">
+<figure><a href="notes/wings-roll.jpg"><img loading="lazy" src="notes/wings-roll.jpg" width="1440" height="802" alt="接地后 3 秒　·　水雾向外扩散"></a><figcaption>接地后 3 秒　·　水雾向外扩散</figcaption></figure>
+<figure><a href="notes/wings-window.jpg"><img loading="lazy" src="notes/wings-window.jpg" width="1440" height="802" alt="左翼前方　·　雨中爬升"></a><figcaption>左翼前方　·　雨中爬升</figcaption></figure>
+</div>
+<div class="duo" id="rain-clips">
+<figure>
+<video controls playsinline preload="none" poster="notes/wings-lift-new.jpg" aria-label="29L 雨天起飞，水雾离开机翼下方，翼尖白线逐渐拉长" src="notes/747-29L-departure.mp4"><a href="notes/747-29L-departure.mp4">观看雨天起飞</a></video>
+<figcaption>国航 747-8　·　抬轮到离地　/　9 秒　·　无声</figcaption>
+</figure>
+<figure>
+<video controls playsinline preload="none" poster="notes/wings-roll.jpg" aria-label="29L 雨天降落，接地后反推使水雾向两侧散开" src="notes/747-29L-arrival.mp4"><a href="notes/747-29L-arrival.mp4">观看雨天降落</a></video>
+<figcaption>国航 747-8　·　拉平到反推　/　13 秒　·　无声</figcaption>
+</figure>
+</div>
+<p>机场近处的雾薄了一些，塔台长焦仍能看到远近层次。手动左右转向更早响应。以 60 帧连续按键一秒，测试机的航向变化从约 27° 增加到 30°。</p>
+<p class="explain">画面来自游戏。用雨量近似空气湿度，翼尖凝结与湿跑道吹水分开计算。场景参考 <a href="https://www.jetphotos.com/photo/7836861">747-8F 起飞</a>、<a href="https://commons.wikimedia.org/wiki/File:B747_overhead_on_short_finals.jpg">747 短五边</a>和<a href="https://www.jetphotos.com/photo/5932546">湿跑道反推</a>。</p>
+</section>
+<section id="radio">
+<small class="date">2026.12.30 &nbsp; / &nbsp; 第二十批 &nbsp; · &nbsp; RADIO</small>
+<h2>听塔台放行，再听机组复诵</h2>
+<p>先听 29R。塔台把跑道号和方向连起来读，报完风向风速，机组再复诵跑道号。留意 two niner right 的收音，以及风速 six 后面紧接着的 cleared。</p>
+<div class="duo samples">
+<figure><small>01　/　TOWER　·　塔台发布起飞许可</small><audio preload="none" controls aria-label="塔台发布起飞许可" src="notes/radio-tower.wav"></audio><figcaption lang="en">Romeo Juliet One, runway 29R, wind 260 at 6, cleared for take-off.</figcaption></figure>
+<figure><small>02　/　RJ1　·　机组复诵跑道号</small><audio preload="none" controls aria-label="机组复诵跑道号" src="notes/radio-pilot.wav"></audio><figcaption lang="en">Cleared for take-off runway 29R, Romeo Juliet One.</figcaption></figure>
+<figure><small>03　/　GROUND　·　地面指挥转弯</small><audio preload="none" controls aria-label="地面指挥转弯" src="notes/radio-ground.wav"></audio><figcaption lang="en">Romeo Juliet One, at J047-02, turn right onto B.</figcaption></figure>
+<figure><small>04　/　RJ1　·　机组复诵进位路线</small><audio preload="none" controls aria-label="机组复诵进位路线" src="notes/radio-read.wav"></audio><figcaption lang="en">Stand G16 via C6, A, Romeo Juliet One.</figcaption></figure>
+</div>
+<p>后两段分别演示转弯和进位。地面管制分组读出路口编号，接着一口气说完 turn right onto。机组读到 G16 和 C6 时，听听两次 six 的尾音。</p>
+<div class="duo">
+<figure><a href="notes/radio-ground.jpg"><img loading="lazy" src="notes/radio-ground.jpg" width="1440" height="802" alt="G16　·　从 747-8 左座看推出，地面指令经 A、U1 前往 09L。"></a><figcaption>G16　·　从 747-8 左座看推出，地面指令经 A、U1 前往 09L。</figcaption></figure>
+<figure><a href="notes/radio-tower.jpg"><img loading="lazy" src="notes/radio-tower.jpg" width="1440" height="802" alt="29R　·　塔台视角，机组复诵起飞许可。"></a><figcaption>29R　·　塔台视角，机组复诵起飞许可。</figcaption></figure>
+</div>
+<p class="explain">试听来自游戏的无线电音频通道。试飞时打开声音，选择 29R，按 Enter 起飞。也可以从 G16 开始，按 K 启动，等发动机就绪后按 R 申请滑行。游戏根据浏览器语言选择中文或英文，关闭声音仍可看字幕。</p>
+</section>
+<section id="turns">
+<small class="date">2026.12.30 &nbsp; / &nbsp; 第十九批 &nbsp; · &nbsp; 29L</small>
+<h2>从塔台看 747-8 滑出跑道</h2>
+<p>在 29L 选国航 747-8，切到 Tower。滑动下图，看看机身蓝线、发动机进气口和跑道边线。晴天减少了长焦镜头前的雾，远岸仍有层次。遇到雨天，视程会缩短。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/turns-tower-new.jpg" width="1440" height="802" alt="29L　·　同一塔位、焦距和日照更新后"><img loading="lazy" src="notes/turns-tower-old.jpg" width="1440" height="802" alt="29L　·　同一塔位、焦距和日照更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比29L　·　同一塔位、焦距和日照更新前后"></div>
+<figcaption><a href="notes/turns-tower-old.jpg">更新前</a><span>29L　·　同一塔位、焦距和日照</span><a href="notes/turns-tower-new.jpg">更新后</a></figcaption>
+</figure>
+<p>选 Taxi to stand，留意前轮转向时机尾的运动。飞机在弯前减速，航向变化率在相邻路段间平滑过渡。窗边和起落架镜头固定在原来的位置，视线稍迟跟上。机头和左座仍能感到路面起伏。</p>
+<div class="duo">
+<figure><a href="notes/turns-exit.jpg"><img loading="lazy" src="notes/turns-exit.jpg" width="1440" height="802" alt="塔台　·　转过 29L 出口，机身侧面进入画面。"></a><figcaption>塔台　·　转过 29L 出口，机身侧面进入画面。</figcaption></figure>
+<figure><a href="notes/turns-nose.jpg"><img loading="lazy" src="notes/turns-nose.jpg" width="1440" height="802" alt="机头　·　同一时刻看前方的滑行道中线。"></a><figcaption>机头　·　同一时刻看前方的滑行道中线。</figcaption></figure>
+</div>
+<p>手动转向时，短按方向键更容易做小修正。离地后按 G，速度会随着阻力逐渐变化。收放过程中再按一次，速度先趋稳，再往另一个方向变化。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/turns-metal-new.jpg" width="1440" height="802" alt="国航 747-8　·　外侧发动机尾锥和上方隔热板更新后"><img loading="lazy" src="notes/turns-metal-old.jpg" width="1440" height="802" alt="国航 747-8　·　外侧发动机尾锥和上方隔热板更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比国航 747-8　·　外侧发动机尾锥和上方隔热板更新前后"></div>
+<figcaption><a href="notes/turns-metal-old.jpg">更新前</a><span>国航 747-8　·　外侧发动机尾锥和上方隔热板</span><a href="notes/turns-metal-new.jpg">更新后</a></figcaption>
+</figure>
+<p>对照国航 B-2480 和 B-2487 的侧面照片，四台发动机的尾锥和上方隔热板改用带暖灰色的金属材质。保留喷口锯齿、风扇、挂架形状和原涂装。</p>
+<div class="duo">
+<figure><a href="notes/turns-dusk.jpg"><img loading="lazy" src="notes/turns-dusk.jpg" width="1440" height="802" alt="日落　·　从右侧看内侧发动机的反光。"></a><figcaption>日落　·　从右侧看内侧发动机的反光。</figcaption></figure>
+<figure><a href="notes/turns-night.jpg"><img loading="lazy" src="notes/turns-night.jpg" width="1440" height="802" alt="深夜　·　从塔台看 29L 入口。"></a><figcaption>深夜　·　从塔台看 29L 入口。</figcaption></figure>
+</div>
+<p class="explain">用 B 打开即时回放，在最近两分钟里反复切换 Tower、Nose 和 Cockpit，比较同一个弯道。退出回放后继续飞行。</p>
+</section>
+<section id="charts748">
+<small class="date">2026.12.30 &nbsp; / &nbsp; 第十八批 &nbsp; · &nbsp; 747-8</small>
+<h2>从 12R 滑到 5T3</h2>
+<p>在 747-8 左座向左下方看，轻点侧窗下的电子航图。点上方的 FIELD 看机场全图，TAXI 看滑行道，STAND 看附近机位。点地图中央也能依次翻页。双击窗外空处，视线回到前方。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/charts748-field-new.jpg" width="1440" height="802" alt="12R 跑道入口　·　机场总图与反向跑道更新后"><img loading="lazy" src="notes/charts748-field-old.jpg" width="1440" height="802" alt="12R 跑道入口　·　机场总图与反向跑道更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比12R 跑道入口　·　机场总图与反向跑道更新前后"></div>
+<figcaption><a href="notes/charts748-field-old.jpg">更新前</a><span>12R 跑道入口　·　机场总图与反向跑道</span><a href="notes/charts748-field-new.jpg">更新后</a></figcaption>
+</figure>
+<p>从 12R 选择 Taxi to stand。黄色飞机是你，品红线是还要走的路线。侧屏始终朝北，正前方的导航屏跟随机头旋转。向右转到航向 179° 时，两块屏上都能看到前往 5T3 的弯道和剩余滑行距离。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/charts748-surface-new.jpg" width="1440" height="802" alt="滑出 12R　·　主飞行显示与航向朝上的导航显示更新后"><img loading="lazy" src="notes/charts748-surface-old.jpg" width="1440" height="802" alt="滑出 12R　·　主飞行显示与航向朝上的导航显示更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比滑出 12R　·　主飞行显示与航向朝上的导航显示更新前后"></div>
+<figcaption><a href="notes/charts748-surface-old.jpg">更新前</a><span>滑出 12R　·　主飞行显示与航向朝上的导航显示</span><a href="notes/charts748-surface-new.jpg">更新后</a></figcaption>
+</figure>
+<div class="duo">
+<figure><a href="notes/charts748-night.jpg"><img loading="lazy" src="notes/charts748-night.jpg" width="1440" height="802" alt="汉莎百年　·　夜间从 12R 滑向 5T3，侧屏显示剩余 862 米。"></a><figcaption>汉莎百年　·　夜间从 12R 滑向 5T3，侧屏显示剩余 862 米。</figcaption></figure>
+<figure><a href="notes/charts748-stand.jpg"><img loading="lazy" src="notes/charts748-stand.jpg" width="1440" height="802" alt="波音日出　·　从 G16 推出前，在 STAND 页核对前往 09L 的路线。"></a><figcaption>波音日出　·　从 G16 推出前，在 STAND 页核对前往 09L 的路线。</figcaption></figure>
+</div>
+<p>主飞行显示右侧按每分钟英尺显示升降率，靠近零时刻度更疏。进近时，绿色 REF 标出参考速度，品红标记提示航向和下滑偏差。回放会记住当时翻到的航图页和滑行进度。</p>
+<div class="duo">
+<figure><a href="notes/charts748-gate.jpg"><img loading="lazy" src="notes/charts748-gate.jpg" width="1440" height="802" alt="汉莎　·　从 G16 看 T2 指廊、A 滑行道和推出路线。"></a><figcaption>汉莎　·　从 G16 看 T2 指廊、A 滑行道和推出路线。</figcaption></figure>
+<figure><a href="notes/charts748-final.jpg"><img loading="lazy" src="notes/charts748-final.jpg" width="1440" height="802" alt="波音日出　·　09L 进近，比较参考速度、升降率和航迹。"></a><figcaption>波音日出　·　09L 进近，比较参考速度、升降率和航迹。</figcaption></figure>
+</div>
+<p class="explain">参考 <a href="https://navigraph.com/apps/charts">Navigraph Charts 的机场图层</a>和<a href="https://navigraph.com/products/charts/moving-maps">移动地图</a>，结合机场总图、停机位置图的读图顺序绘制。跑道编号、方向、尺寸和机位取自 RJ 模拟场景。例图中的 12R 沿正东铺设，图上标为 090°。速度为游戏地速，高度从机场标高起算。航图仅供游戏使用。</p>
+</section>
+<section id="replay">
+<small class="date">2026.12.30 &nbsp; / &nbsp; 第十七批 &nbsp; · &nbsp; INSTANT REPLAY</small>
+<h2>同一次落地，换个机位再看</h2>
+<p>飞行时按 <kbd>B</kbd>，或在底部视角菜单选择 <b>Instant replay</b>。飞机留在进入回放的那一刻。回放从最近 15 秒开始，拖动时间轴，最远能回看两分钟。</p>
+<p>下面是国航 747-8 接地前同一时刻的 12 个画面。先看驾驶舱外的跑道，再选塔台看机头姿态，最后换到主轮机位，看看轮胎离地还有多高。</p>
+<div class="replay-angles" aria-label="选择接地前的机位"><a href="notes/replay-flightdeck.jpg" aria-current="true">驾驶舱</a><a href="notes/replay-chase.jpg">跟随</a><a href="notes/replay-tower.jpg">塔台</a><a href="notes/replay-nose.jpg">机鼻</a><a href="notes/replay-main.jpg">主轮向前</a><a href="notes/replay-front.jpg">前轮向后</a><a href="notes/replay-port-forward.jpg">左前窗</a><a href="notes/replay-starboard-forward.jpg">右前窗</a><a href="notes/replay-port-wing.jpg">左翼</a><a href="notes/replay-starboard-wing.jpg">右翼</a><a href="notes/replay-port-aft.jpg">左后窗</a><a href="notes/replay-starboard-aft.jpg">右后窗</a></div>
+<figure><a id="replay-open" href="notes/replay-flightdeck.jpg"><img id="replay-image" loading="lazy" width="1440" height="802" src="notes/replay-flightdeck.jpg" alt="747-8 接地前的驾驶舱视角"></a><figcaption id="replay-caption" aria-live="polite">驾驶舱　·　747-8 接地前</figcaption></figure>
+<p>回放里的 <b>Recorded view</b> 会重现你当时的切镜、转头和缩放。选其他机位时，时间轴留在原处。点时间轴上方的三角标记，从离地或接地前三秒开始看。用 <kbd>空格</kbd> 暂停，左右箭头跳五秒，按住 Shift 再按箭头可逐秒移动。</p>
+<div class="duo">
+<figure><a href="notes/replay-contact.jpg"><img loading="lazy" src="notes/replay-contact.jpg" width="1440" height="802" alt="塔台　·　主轮接地，前轮还在空中。"></a><figcaption>塔台　·　主轮接地，前轮还在空中。</figcaption></figure>
+<figure><a href="notes/replay-rollout.jpg"><img loading="lazy" src="notes/replay-rollout.jpg" width="1440" height="802" alt="塔台　·　机头放下，进入滑跑。"></a><figcaption>塔台　·　机头放下，进入滑跑。</figcaption></figure>
+</div>
+<p>点倍速按钮可选 0.25×、0.5×、1× 和 2×。播放结束后画面停在最后一帧。按 <kbd>B</kbd>、<kbd>Esc</kbd> 或点 <b>Resume flight</b> 回到原来的飞行和机位。</p>
+<p class="explain">本次飞行的记录只保存在当前页面的内存里。更换机型、涂装，切到车辆或船只，或刷新页面会重新开始记录。发动机声、触地声和轮胎烟雾由游戏根据状态和事件重现。回放不重复结算着陆。</p>
+</section>
+<section id="mcp748">
+<small class="date">2026.12.30 &nbsp; / &nbsp; 第十六批 &nbsp; · &nbsp; 747-8</small>
+<h2>沿着遮光板，看向左侧窗</h2>
+<p>进入 747-8 的 Cockpit，向左转头。仪表上方的软包从中央向两侧弯回，沿出风口下沉，接到侧窗台。顺着这条弧线，可以看到窗锁、立柱扶手和电子航图。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/mcp748-left-new.jpg" width="1440" height="802" alt="国航 747-8　·　左座看向侧窗和仪表台更新后"><img loading="lazy" src="notes/mcp748-left-old.jpg" width="1440" height="802" alt="国航 747-8　·　左座看向侧窗和仪表台更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比国航 747-8　·　左座看向侧窗和仪表台更新前后"></div>
+<figcaption><a href="notes/mcp748-left-old.jpg">更新前</a><span>国航 747-8　·　左座看向侧窗和仪表台</span><a href="notes/mcp748-left-new.jpg">更新后</a></figcaption>
+</figure>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/mcp748-panel-new.jpg" width="1440" height="802" alt="模式控制面板　·　刻字、数字窗与旋钮更新后"><img loading="lazy" src="notes/mcp748-panel-old.jpg" width="1440" height="802" alt="模式控制面板　·　刻字、数字窗与旋钮更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比模式控制面板　·　刻字、数字窗与旋钮更新前后"></div>
+<figcaption><a href="notes/mcp748-panel-old.jpg">更新前</a><span>模式控制面板　·　刻字、数字窗与旋钮</span><a href="notes/mcp748-panel-new.jpg">更新后</a></figcaption>
+</figure>
+<p>点击正前方偏右的 HDG 数字窗放大。点数字左半边减小预选航向，点右半边增加。也能按住数字或旋钮上下拖动，逐度微调。双击窗外空处回正。品红色标记是预选值，白色数字是当前读数。</p>
+<div class="duo">
+<figure><a href="notes/mcp748-pfd.jpg"><img loading="lazy" src="notes/mcp748-pfd.jpg" width="1440" height="802" alt="模拟飞行状态　·　飞行指引杆和航向、高度预选标记。"></a><figcaption>模拟飞行状态　·　飞行指引杆和航向、高度预选标记。</figcaption></figure>
+<figure><a href="notes/mcp748-cmd.jpg"><img loading="lazy" src="notes/mcp748-cmd.jpg" width="1440" height="802" alt="汉莎 747-8　·　预选 103°，垂直速度设为每分钟上升 1,200 英尺。"></a><figcaption>汉莎 747-8　·　预选 103°，垂直速度设为每分钟上升 1,200 英尺。</figcaption></figure>
+</div>
+<p>手动离地五秒后，在自由飞行中按下航向旋钮选择 HDG SEL，再点 CMD 接通。预选高度后按 FLCH，观察飞机接近目标时改平。拨动操纵杆或点击 DISENGAGE 压杆可以接回手飞。</p>
+<p class="explain">布局参考 <a href="https://flightsimulator.azureedge.net/wp-content/uploads/2024/11/B747-8i-8f-Tutorial-Flight-Instructions-and-Reference.pdf#page=15">747-8i 模拟器手册第 13–16 页</a>。三枚 CMD 键共用一套游戏控制逻辑。高度按机场标高起算，速度使用游戏地速。APP 调用游戏的自动进近，LNAV、VNAV 和 LOC 只显示航路状态。</p>
+</section>
+<section id="roof748">
+<small class="date">2026.12.30 &nbsp; / &nbsp; 第十五批 &nbsp; · &nbsp; 747-8</small>
+<h2>从左座抬头，点亮驾驶舱</h2>
+<p>选一架 747-8，进入 Cockpit。向右上方拖动，找到风挡上方的顶板。点击想看的区域，镜头会拉近。左边是电源和液压，中间是四台发动机的启动、消防和燃油控制，右边是空调、增压和引气。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/roof748-panel-new.jpg" width="1440" height="802" alt="国航 747-8　·　同一左座视角下的顶板布局更新后"><img loading="lazy" src="notes/roof748-panel-old.jpg" width="1440" height="802" alt="国航 747-8　·　同一左座视角下的顶板布局更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比国航 747-8　·　同一左座视角下的顶板布局更新前后"></div>
+<figcaption><a href="notes/roof748-panel-old.jpg">更新前</a><span>国航 747-8　·　同一左座视角下的顶板布局</span><a href="notes/roof748-panel-new.jpg">更新后</a></figcaption>
+</figure>
+<div class="duo">
+<figure><a href="notes/roof748-power.jpg"><img loading="lazy" src="notes/roof748-power.jpg" width="1440" height="802" alt="波音日出涂装　·　左侧电源面板。四台发电机各有一个状态窗。"></a><figcaption>波音日出涂装　·　左侧电源面板。四台发电机各有一个状态窗。</figcaption></figure>
+<figure><a href="notes/roof748-night.jpg"><img loading="lazy" src="notes/roof748-night.jpg" width="1440" height="802" alt="汉莎百年涂装　·　夜间的琥珀色刻字和旋钮。"></a><figcaption>汉莎百年涂装　·　夜间的琥珀色刻字和旋钮。</figcaption></figure>
+</div>
+<p>夜间，点两次前排的 DOME，再双击窗外空处回正。看驾驶盘、遮光板和立柱上多了多少暖光。OVHD PANEL、GLARESHIELD、AISLE STAND 分别调节顶板、主仪表区和中央操纵台的背光。打开 STORM 可以临时调亮各区，关闭后恢复原先的亮度。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/roof748-dome-new.jpg" width="1440" height="802" alt="09L 夜航　·　拖动比较开顶灯前后的左座更新后"><img loading="lazy" src="notes/roof748-dome-old.jpg" width="1440" height="802" alt="09L 夜航　·　拖动比较开顶灯前后的左座更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比09L 夜航　·　拖动比较开顶灯前后的左座更新前后"></div>
+<figcaption><a href="notes/roof748-dome-old.jpg">更新前</a><span>09L 夜航　·　拖动比较开顶灯前后的左座</span><a href="notes/roof748-dome-new.jpg">更新后</a></figcaption>
+</figure>
+<p>下雨时，左右前风挡默认低速刮水。拉近后点 L WIPER 或 R WIPER，单侧雨刷按低速、高速、关闭循环。试着只关左边，等它刮完这一程，再看右边的雨刷和左边逐渐积起的雨滴。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/roof748-wiper-new.jpg" width="1440" height="802" alt="雨天　·　两片前风挡与雨刷的扫掠范围更新后"><img loading="lazy" src="notes/roof748-wiper-old.jpg" width="1440" height="802" alt="雨天　·　两片前风挡与雨刷的扫掠范围更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比雨天　·　两片前风挡与雨刷的扫掠范围更新前后"></div>
+<figcaption><a href="notes/roof748-wiper-old.jpg">更新前</a><span>雨天　·　两片前风挡与雨刷的扫掠范围</span><a href="notes/roof748-wiper-new.jpg">更新后</a></figcaption>
+</figure>
+<p class="explain">分区参考 <a href="https://flightsimulator.azureedge.net/wp-content/uploads/2024/11/B747-8i-8f-Tutorial-Flight-Instructions-and-Reference.pdf#page=17">747-8i 模拟器手册第 17 页</a>。本次开放灯光、雨刷和两秒指示灯测试。辅助动力、启动活门与发电机指示随游戏状态变化。停稳后仍用 K 键启停发动机，其他系统开关仅供观察。</p>
+</section>
+<section id="cdu">
+<small class="date">2026.12.30 &nbsp; / &nbsp; 第十四批 &nbsp; · &nbsp; 747-8</small>
+<h2>两台屏幕，各看一页</h2>
+<p>从 09L 选择任意一架 747-8。按 V，再连按两次 1。向右下方拖动视角，点击推力杆前的任一块小屏，镜头会拉近。这两台是飞行管理计算机的控制显示组件（CDU）。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/cdu-pair-new.jpg" width="1440" height="802" alt="左右 CDU　·　从机长座位向右下看更新后"><img loading="lazy" src="notes/cdu-pair-old.jpg" width="1440" height="802" alt="左右 CDU　·　从机长座位向右下看更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比左右 CDU　·　从机长座位向右下看更新前后"></div>
+<figcaption><a href="notes/cdu-pair-old.jpg">更新前</a><span>左右 CDU　·　从机长座位向右下看</span><a href="notes/cdu-pair-new.jpg">更新后</a></figcaption>
+</figure>
+<p>按 T 开始滑行。左边按 LEGS 查看滑行路线，右边按 PROG 看下一段、地速和剩余距离。点击 BRT 滚轮切换亮度。两边可以各自翻页，双击面板外的空处回正视线。</p>
+<div class="duo">
+<figure><a href="notes/cdu-taxi.jpg"><img loading="lazy" src="notes/cdu-taxi.jpg" width="1440" height="802" alt="波音日出涂装　·　滑向 G16，当前目的地与剩余距离同步更新。"></a><figcaption>波音日出涂装　·　滑向 G16，当前目的地与剩余距离同步更新。</figcaption></figure>
+<figure><a href="notes/cdu-app.jpg"><img loading="lazy" src="notes/cdu-app.jpg" width="1440" height="802" alt="国航夜航　·　左屏按 INIT REF，再按右侧第二个行选键，查看游戏进近参考速度。右屏停在航线页。"></a><figcaption>国航夜航　·　左屏按 INIT REF，再按右侧第二个行选键，查看游戏进近参考速度。右屏停在航线页。</figcaption></figure>
+</div>
+<p>你也可以点字母和数字，把内容暂记在屏幕底部。CLR 逐字清除，DEL 清空。飞行和滑行仍用原有控制，键盘暂存的内容不会改写航线。</p>
+<p class="explain">布局和页面参考 <a href="https://flightsimulator.azureedge.net/wp-content/uploads/2024/11/B747-8i-8f-Tutorial-Flight-Instructions-and-Reference.pdf#page=21">747-8i 模拟器 CDU 设置</a>。这里显示 RJ 机场的游戏数据。航线编辑、性能计算和无线电编程未开放。</p>
+</section>
+<section id="sound">
+<small class="date">2026.12.30 &nbsp; / &nbsp; 第十三批 &nbsp; · &nbsp; FLIGHT DECK AUDIO</small>
+<h2>听见前轮落下的那一刻</h2>
+<p>主轮先接地，机头还仰着。等机头降下来，前轮在左座下方传来第二声更短的震动。两次声音跟着游戏里的轮组动作走，轻重和间隔每次都可能不同。</p>
+<div class="duo samples">
+<figure><small>01　/　TAXI　 ·　13 s</small><audio preload="none" controls aria-label="747-8 滑行试听" src="notes/748-taxi.wav"></audio><figcaption>从停稳到起步，留意轮胎滚动、接缝和转弯时的细响。后半段加入湿道面的沙沙声。</figcaption></figure>
+<figure><small>02　/　LANDING　 ·　15 s</small><audio preload="none" controls aria-label="747-8 着陆试听" src="notes/748-arrival.wav"></audio><figcaption>这段样例在第 3 秒主轮接地，第 5.4 秒前轮落下。听反推声如何随着减速逐渐退去。</figcaption></figure>
+</div>
+<p>亲自试飞时，打开扬声器，按 V 后连按两次 1。停在跑道上时按 T 滑向机位。按 V 再按 0，可以切到 Follow 对比舱外声音。</p>
+<p class="explain">两段试听用游戏音频引擎按预设动作渲染，关闭了无线电。参考片段包括 <a href="https://www.youtube.com/watch?v=7g0xL88ebXs">747 阿姆斯特丹进近</a>和 <a href="https://www.youtube.com/watch?v=2Ve89DuLFwY">737 推出与滑行</a>。主轮与前轮分开处理，参考 <a href="https://www.faa.gov/sites/faa.gov/files/about/initiatives/nsp/ac/AC_120-40C.pdf#page=64">FAA 模拟器动态提示资料</a>。游戏不播放外部视频录音。</p>
+</section>
+<section id="queen">
+<small class="date">2026.12.30 &nbsp; / &nbsp; 第十二批 &nbsp; · &nbsp; 747-8</small>
+<h2>从 747-8 左座看过去</h2>
+<p>选任一 747-8，按 V 再连按两次 1 进入 Cockpit。先看正前方的主飞行显示和航图，再向右下看。四台发动机的读数集中在上屏，左侧是备用飞行显示器，右侧是轮形起落架手柄。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/queen-desk-new.jpg" width="1440" height="802" alt="747-8　·　左座与中央仪表更新后"><img loading="lazy" src="notes/queen-desk-old.jpg" width="1440" height="802" alt="747-8　·　左座与中央仪表更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比747-8　·　左座与中央仪表更新前后"></div>
+<figcaption><a href="notes/queen-desk-old.jpg">更新前</a><span>747-8　·　左座与中央仪表</span><a href="notes/queen-desk-new.jpg">更新后</a></figcaption>
+</figure>
+<div class="duo">
+<figure><a href="notes/queen-panel.jpg"><img loading="lazy" src="notes/queen-panel.jpg" width="1440" height="802" alt="遮光板　·　从左往右看速度、航向、垂直速度和高度窗口，以及右侧的显示选择区。"></a><figcaption>遮光板　·　从左往右看速度、航向、垂直速度和高度窗口，以及右侧的显示选择区。</figcaption></figure>
+<figure><a href="notes/queen-night.jpg"><img loading="lazy" src="notes/queen-night.jpg" width="1440" height="802" alt="夜间　·　调暗的仪表、暖色刻字和独立的 UTC 时钟。"></a><figcaption>夜间　·　调暗的仪表、暖色刻字和独立的 UTC 时钟。</figcaption></figure>
+</div>
+<p>按 G 后，手柄移到指令位置，轮组行程完成前仍显示 TRANSIT。试试用不同涂装再坐回左座。国航、Boeing Sunrise、汉莎和汉莎百年使用同一套驾驶舱。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/queen-view-new.jpg" width="1440" height="802" alt="09L　·　机长视线更新后"><img loading="lazy" src="notes/queen-view-old.jpg" width="1440" height="802" alt="09L　·　机长视线更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比09L　·　机长视线更新前后"></div>
+<figcaption><a href="notes/queen-view-old.jpg">更新前</a><span>09L　·　机长视线</span><a href="notes/queen-view-new.jpg">更新后</a></figcaption>
+</figure>
+<p class="explain">布局参考 <a href="https://commons.wikimedia.org/wiki/File:Boeing_747-8I_flight_deck_Beltyukov.jpg">747-8I 实机照片页面</a>与 <a href="https://flightsimulator.azureedge.net/wp-content/uploads/2024/11/B747-8i-8f-Tutorial-Flight-Instructions-and-Reference.pdf#page=14">747-8i 模拟器仪表说明</a>。N1、N2 依据游戏动力状态估算。速度窗提示游戏起降参考速度，主屏显示地速，未设置的垂直速度留空。面板按键供观察。</p>
+</section>
+<section id="sky">
+<small class="date">2026.12.30 &nbsp; / &nbsp; 第十一批 &nbsp; · &nbsp; SKY</small>
+<h2>暮色里的粉，晴空里的蓝紫</h2>
+<p>同一架 747，停在同一段跑道上。晚霞的粉色从远处的薄雾过渡到云底，靠近太阳的地方仍保留橙金色。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/hue-dusk-new.jpg" width="1440" height="802" alt="晚霞　·　云底和地平线更新后"><img loading="lazy" src="notes/hue-dusk-old.jpg" width="1440" height="802" alt="晚霞　·　云底和地平线更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比晚霞　·　云底和地平线更新前后"></div>
+<figcaption><a href="notes/hue-dusk-old.jpg">更新前</a><span>晚霞　·　云底和地平线</span><a href="notes/hue-dusk-new.jpg">更新后</a></figcaption>
+</figure>
+<p>白天的蓝天往紫色偏了一点，减少青色。看高处的白云和飞机尾翼，云顶和机身的高光仍接近白色。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/hue-day-new.jpg" width="1440" height="802" alt="白天　·　晴空和白云更新后"><img loading="lazy" src="notes/hue-day-old.jpg" width="1440" height="802" alt="白天　·　晴空和白云更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比白天　·　晴空和白云更新前后"></div>
+<figcaption><a href="notes/hue-day-old.jpg">更新前</a><span>白天　·　晴空和白云</span><a href="notes/hue-day-new.jpg">更新后</a></figcaption>
+</figure>
+</section>
+<section id="overhead">
+<small class="date">2026.12.30 &nbsp; / &nbsp; 第十批 &nbsp; · &nbsp; OVERHEAD</small>
+<h2>抬头，看四台发动机依次启动</h2>
+<p>进入 Cockpit，从 747 左座向右上方看。停稳后按 K 关车，等风扇完全停下，再按 K 启动。先看辅助动力装置亮灯，接着看 3、4、2、1 号发动机依次启动。琥珀色灯指示启动过程，绿色灯显示发电机接入。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/top-747-new.jpg" width="1440" height="802" alt="747-8　·　左座上方更新后"><img loading="lazy" src="notes/top-747-old.jpg" width="1440" height="802" alt="747-8　·　左座上方更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比747-8　·　左座上方更新前后"></div>
+<figcaption><a href="notes/top-747-old.jpg">更新前</a><span>747-8　·　左座上方</span><a href="notes/top-747-new.jpg">更新后</a></figcaption>
+</figure>
+<div class="duo">
+<figure><a href="notes/top-apu.jpg"><img loading="lazy" src="notes/top-apu.jpg" width="1440" height="802" alt="747-8　·　夜间启动，顶板上的灯随转速变化。"></a><figcaption>747-8　·　夜间启动，顶板上的灯随转速变化。</figcaption></figure>
+<figure><a href="notes/top-a350.jpg"><img loading="lazy" src="notes/top-a350.jpg" width="1440" height="802" alt="A350　·　从左座看向中央顶板，可以看到红色防护盖和成排按钮。"></a><figcaption>A350　·　从左座看向中央顶板，可以看到红色防护盖和成排按钮。</figcaption></figure>
+</div>
+<p>在 787 上，朝前看，缩放至平视显示器。仪表线条加了细描边，负俯仰刻度改用带负号的虚线。双击回正视线。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/top-hud-new.jpg" width="1440" height="802" alt="787-9　·　平视显示更新后"><img loading="lazy" src="notes/top-hud-old.jpg" width="1440" height="802" alt="787-9　·　平视显示更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比787-9　·　平视显示更新前后"></div>
+<figcaption><a href="notes/top-hud-old.jpg">更新前</a><span>787-9　·　平视显示</span><a href="notes/top-hud-new.jpg">更新后</a></figcaption>
+</figure>
+<p class="explain">16 种驾驶舱按座位、发动机和系统布局分别建模。指示灯由游戏里的动力状态驱动，顶板开关用于展示。布局参考 <a href="https://dijkens.com/747/turnon.html">747 模拟器顶板</a> 和 <a href="https://www.lavionnaire.fr/A350PanelOverhead.php">A350 面板资料</a>。</p>
+</section>
+<section id="pace">
+<small class="date">2026.12.30 &nbsp; / &nbsp; 第九批 &nbsp; · &nbsp; FINAL APPROACH</small>
+<h2>117 英尺，看一眼速度带</h2>
+<p>国航 747 对准 27L。两次画面里，左侧坡度灯都是两白两红。拖动滑块，看仪表上方的地速和下降率。旧版显示 309 节、每分钟下降 1,680 英尺。调整进近航迹和减速过程后，同一高度的读数为 152 节、每分钟下降约 810 英尺。</p>
+<figure class="diff">
+<div class="compare" style="--edge:37%"><img loading="lazy" src="notes/pace-new.jpg" width="1440" height="802" alt="新版 747 在 117 英尺进近 27L，地速 152 节"><img loading="lazy" src="notes/pace-old.jpg" width="1440" height="802" alt="旧版 747 在 117 英尺进近 27L，地速 309 节"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="37" aria-label="对比两次 27L 进近中的地速与下降率"></div>
+<figcaption><a href="notes/pace-old.jpg">更新前</a><span>27L　·　午夜进近</span><a href="notes/pace-new.jpg">更新后</a></figcaption>
+</figure>
+<div class="duo">
+<figure><a href="notes/pace-vr.jpg"><img loading="lazy" src="notes/pace-vr.jpg" width="1440" height="802" alt="09L 滑跑，主飞行显示器左下方是抬轮速度"></a><figcaption>抬轮前　·　VR 标出当前机型的抬轮速度。看到 Rotate 提示后按住 ↓ 或 S，出现 Positive climb 后按 G 收轮。</figcaption></figure>
+<figure><a href="notes/pace-flare.jpg"><img loading="lazy" src="notes/pace-flare.jpg" width="1440" height="802" alt="拉平时的姿态仪和 FLARE 提示"></a><figcaption>接地前　·　REF 标出进近参考速度。接近跑道时，APP 转为 FLARE，下降率逐渐减小。</figcaption></figure>
+</div>
+<p>同一架 747 在 09L 以全推力起飞，约 18 秒后达到抬轮速度。返场时，辅助驾驶沿转弯航段提前减速。接地后，刹车力度随目标出口的位置调整，给前轮留出入弯距离。</p>
+<p class="explain">速度带显示场景地速。机型速度按游戏节奏设定，忽略纵向风、载重与襟翼构型差异。进近速度量级参考波音的 <a href="https://www.boeing.com/content/dam/boeing/boeingdotcom/company/about_bca/startup/pdf/historical/747-8I_-_passenger.pdf#page=22">747-8I</a>、<a href="https://www.boeing.com/content/dam/boeing/boeingdotcom/commercial/airports/faqs/arcandapproachspeeds.pdf#page=3">777 和 787</a>，以及空客的 <a href="https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-12/ac_a380_1223.pdf#page=143">A380</a> 与 <a href="https://www.aircraft.airbus.com/sites/g/files/jlcbta126/files/2023-08/ac_a340-500_600_jul2023.pdf#page=184">A340</a> 资料。</p>
+<nav><a href="/?fly&amp;weather=midnight">体验夜航 ↗</a><a href="#route">查看航迹 ↓</a></nav>
+</section>
+<section id="pedestal">
+<small class="date">2026.12.30 &nbsp; / &nbsp; 第八批 &nbsp; · &nbsp; CENTRE PEDESTAL</small>
+<h2>从左座低头看一眼</h2>
+<p>进入驾驶舱后，把视线转向右下方。747 的四根推力杆各有编号，推力变化时，每根手柄按对应发动机的状态移动。向右看，副驾驶的驾驶盘和左座同步转动。夜里，键盘和挡位刻度会亮起暖色背光。</p>
+<figure class="diff">
+<div class="compare" style="--edge:32%"><img loading="lazy" src="notes/pedestal-jumboday.jpg" width="1440" height="802" alt="747 驾驶盘检查单、导航键盘和四发推力手柄"><img loading="lazy" src="notes/pedestal-before.jpg" width="1440" height="802" alt="改动前的 747 中控台"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="32" aria-label="对比 747 中控台的两次建模"></div>
+<figcaption><a href="notes/pedestal-before.jpg">更新前</a><span>747-8　·　中央操纵台</span><a href="notes/pedestal-jumboday.jpg">更新后</a></figcaption>
+</figure>
+<div class="duo">
+<figure><a href="notes/pedestal-jumbonight.jpg"><img loading="lazy" src="notes/pedestal-jumbonight.jpg" width="1440" height="802" alt="夜间的 747 中控台与暖色照明"></a><figcaption>747-8　·　夜间查看推力手柄、检查单和仪表。</figcaption></figure>
+<figure><a href="notes/pedestal-bus.jpg"><img loading="lazy" src="notes/pedestal-bus.jpg" width="1440" height="802" alt="A350 双发推力手柄和光标控制区"></a><figcaption>A350　·　双发推力手柄、挡位刻度和左右两组光标控制区。</figcaption></figure>
+<figure><a href="notes/pedestal-speedbird.jpg"><img loading="lazy" src="notes/pedestal-speedbird.jpg" width="1440" height="802" alt="协和式飞机的模拟仪表和数字键盘"></a><figcaption>协和式　·　机械表盘、数字键盘与浅色四发手柄。</figcaption></figure>
+<figure><a href="notes/pedestal-fo.jpg"><img loading="lazy" src="notes/pedestal-fo.jpg" width="1440" height="802" alt="747 副驾驶席、座椅和侧窗"></a><figcaption>747-8　·　从左座看副驾驶席。内侧扶手收起，给操纵台留出空间。</figcaption></figure>
+</div>
+<p class="explain">机内操作跟随模拟器的飞行状态。反推手柄在着陆减速时动作，A380 只联动内侧两台。键盘、检查单和音频旋钮用于近景展示。布局参考 <a href="https://www.airbus.com/sites/g/files/jlcbta136/files/2021-11/Airbus-Commercial-Aircraft-AC-A350-900-1000.pdf#page=125">A350</a> 和 <a href="https://www.airbus.com/sites/g/files/jlcbta136/files/2021-11/Airbus-Aircraft-AC-A380.pdf?pubDate=20260328#page=99">A380</a> 机型资料。</p>
+<nav><a href="/?fly">进入机场 ↗</a><a href="#flightdeck">选择机型看图 ↑</a></nav>
+</section>
+<section id="beam">
+<small class="date">2026.12.30 &nbsp; / &nbsp; 第七批 &nbsp; · &nbsp; NIGHT OPERATIONS</small>
+<h2>让跑道从黑暗里显出来</h2>
+<p>选午夜的 09L，坐进国航 747 的左座。滑行时，近处的灯光会跟着前轮转。开始起飞滑跑时，两束着陆灯照得更远。抬轮后，光斑向前移，渐渐退出视野。</p>
+<figure class="diff">
+<div class="compare" style="--edge:37%"><img loading="lazy" src="notes/beam-roll.jpg" width="1440" height="802" alt="着陆灯照亮 09L 的沥青和白色标线"><img loading="lazy" src="notes/beam-before.jpg" width="1440" height="802" alt="同一机位开启道面照明前的跑道"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="37" aria-label="对比夜间滑跑，调整旧版画面宽度"></div>
+<figcaption><a href="notes/beam-before.jpg">更新前</a><span>747-8　·　09L 夜间滑跑</span><a href="notes/beam-roll.jpg">更新后</a></figcaption>
+</figure>
+<div class="duo">
+<figure><a href="notes/beam-outside.jpg"><img loading="lazy" src="notes/beam-outside.jpg" width="1440" height="802" alt="从机翼上方看着陆灯在跑道上的落点"></a><figcaption>机外　·　近处看得见标线和道面纹理，远处靠中线灯辨认方向。</figcaption></figure>
+<figure><a href="notes/beam-bank.jpg"><img loading="lazy" src="notes/beam-bank.jpg" width="1440" height="802" alt="787 右转时的机外地平线、平视显示和姿态仪"></a><figcaption>787-9　·　转弯时，姿态仪和平视显示的地平线跟随窗外倾斜。</figcaption></figure>
+<figure><a href="notes/beam-join.jpg"><img loading="lazy" src="notes/beam-join.jpg" width="1440" height="802" alt="A350 导航屏上的洋红色转弯航迹"></a><figcaption>A350　·　辅助进近的洋红线按实际规划的转弯半径绘制，飞过的航段逐渐消失。</figcaption></figure>
+<figure><a href="notes/beam-chart.jpg"><img loading="lazy" src="notes/beam-chart.jpg" width="1440" height="802" alt="747 左侧电子航图突出南端的 13 号跑道"></a><figcaption>747-8　·　左侧机场图始终朝北，当前跑道用绿色标出。正前方的导航屏随机头转向。</figcaption></figure>
+</div>
+<nav><a href="/?fly&weather=midnight">午夜起飞 ↗</a><a href="/?fly&weather=midnight&wet">湿道面 ↗</a><a href="#flightdeck">查看 16 款驾驶舱 ↑</a></nav>
+</section>
+<section class="lead" id="optics">
+<small class="date">2026.12.30 &nbsp; / &nbsp; RJ AIRPORT &nbsp; · &nbsp; 第三至五批</small>
+<h2>从抬轮到接地</h2>
+<p>从国航 747 的侧面望向 T2，机身上还能看见一线天光，背光的发动机已经沉入夜色。拖动白线，看同一架飞机在同一时刻的变化。左侧是更新前，右侧是更新后。</p>
+<nav style="margin-bottom:22px"><a href="#studio">JetZero 与 Overture</a><a href="#handling">起飞和拉平</a><a href="#route">09L 航迹</a><a href="#exit">滑回机位</a><a href="#gear">起落架对照</a><a href="#light">昼夜光影</a><a href="#follow">相机操作</a></nav>
+<figure class="diff">
+<div class="compare" style="--edge:48%"><img loading="lazy" src="notes/new-night.jpg" width="1440" height="802" alt="国航 747-8i · 午夜的 T2，更新后"><img fetchpriority="high" src="notes/old-night.jpg" width="1440" height="802" alt="国航 747-8i · 午夜的 T2，更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="48" aria-label="国航 747-8i · 午夜的 T2，调整旧版图片可见比例"></div>
+<figcaption><a href="notes/old-night.jpg">更新前</a><span>国航 747-8i · 午夜的 T2</span><a href="notes/new-night.jpg">更新后</a></figcaption>
+</figure>
+</section>
+<section id="studio">
+<small>05 &nbsp; / &nbsp; FLIGHT TEST</small><h2>从机背看向两台发动机</h2>
+<p>在飞机列表选择 <strong>JetZero Z4</strong>，起飞后按 <kbd>V</kbd> 再按 <kbd>9</kbd>。后排视角越过宽阔的翼身，能看见两台风扇从慢转到加速。试着左右转弯，观察两侧升降副翼的差动。</p>
+<figure><a href="notes/z4-inlets.jpg"><img loading="lazy" src="notes/z4-inlets.jpg" width="1440" height="802" alt="JetZero 机背双发进气口与远处跑道"></a><figcaption>JetZero Z4 · 后排视角。调整短舱支架后，进气道下缘露出了完整的扇叶。</figcaption></figure>
+<div class="pair">
+<figure><a href="notes/z4-elevons.jpg"><img loading="lazy" src="notes/z4-elevons.jpg" width="1440" height="802" alt="美联航涂装 Z4 翼后缘与尾喷口"></a><figcaption>Z4 · 翼身融合，机背双发</figcaption></figure>
+<figure><a href="notes/overture.jpg"><img loading="lazy" src="notes/overture.jpg" width="1440" height="802" alt="从空侧后方看 Overture 的翼面与蓝色垂尾"></a><figcaption>Boom Overture · 三角翼，翼下四发</figcaption></figure>
+</div>
+<p>按 <kbd>M</kbd> 换乘 <strong>Boom Overture</strong>。两架飞机都从 Follow 开始，机场会记住上次选择的机型。两款仅供玩家驾驶，停机坪仍使用民航机队。</p>
+<p class="explain">两机沿用原有三维文件，重新校准舱门、航行灯与尾流位置。Overture 的主起落架收折时会避开较薄的翼面。<kbd>F</kbd> 是游戏加速功能。机型设计参考 <a href="https://www.jetzero.aero/">JetZero</a> 与 <a href="https://boomsupersonic.com/overture">Boom</a>。</p>
+</section>
+<section class="pair" id="handling">
+<div><small>ROTATION &nbsp; / &nbsp; 抬轮</small><h2>让主轮多滚一会儿</h2>
+<p>达到抬轮速度后按 <kbd>S</kbd> 或 <kbd>↓</kbd>。机头先缓缓抬起，主轮继续沿跑道滚动。模拟中，抬轮约 2.4 秒后垂直速度开始增加，接下来三秒多逐渐转入爬升。</p>
+<p>进近时，飞机沿下滑道下降，机头保持轻微上仰。临近地面时逐渐拉平，主轮接地后沿用当时的俯仰角，随后让前轮落下。</p>
+<p class="explain">动作参考 Airbus 的<a href="https://safetyfirst.airbus.com/a-focus-on-the-takeoff-rotation/">起飞抬轮</a>与<a href="https://safetyfirst.airbus.com/a-focus-on-the-landing-flare/">着陆拉平</a>示意。曲线来自本场景的模拟记录。</p></div>
+<figure><svg class="chart" viewBox="0 0 592 248" role="img" aria-label="747 抬轮后六秒的俯仰角。第三秒从原来的 8.6 度降至 6.4 度。">
+<path d="M48 54H552M48 126H552M48 198H552M300 26V198" stroke="#405363" fill="none" />
+<text x="10" y="59">12°</text><text x="19" y="131">6°</text><text x="19" y="203">0°</text><text x="48" y="226">0 s</text><text x="288" y="226">3 s</text><text x="525" y="226">6 s</text>
+<polyline points="48.0,198.0 53.6,197.7 59.2,197.1 64.8,196.2 70.4,195.0 76.0,193.5 81.6,191.8 87.2,189.9 92.8,187.8 98.4,185.5 104.0,183.1 109.6,180.6 115.2,178.0 120.8,175.3 126.4,172.6 132.0,169.8 137.6,167.1 143.2,164.4 148.8,161.7 154.4,159.1 160.0,156.6 165.6,154.3 171.2,152.1 176.8,150.1 182.4,148.3 188.0,146.7 193.6,145.4 199.2,144.3 204.8,143.5 210.4,143.1 216.0,142.2 221.6,139.1 227.2,136.0 232.8,132.8 238.4,129.7 244.0,126.6 249.6,123.5 255.2,120.3 260.8,117.2 266.4,114.1 272.0,111.0 277.6,107.8 283.2,104.7 288.8,101.6 294.4,98.4 300.0,95.3 305.6,92.2 311.2,89.1 316.8,85.9 322.4,82.8 328.0,79.7 333.6,76.6 339.2,73.4 344.8,70.3 350.4,67.2 356.0,64.1 361.6,60.9 367.2,57.8 372.8,54.7 378.4,51.6 384.0,48.4 389.6,45.3 395.2,42.2 400.8,39.1 406.4,39.1 412.0,39.1 417.6,39.2 423.2,39.3 428.8,39.6 434.4,39.9 440.0,40.3 445.6,40.9 451.2,41.5 456.8,42.3 462.4,43.1 468.0,44.1 473.6,45.2 479.2,46.5 484.8,47.8 490.4,49.2 496.0,50.8 501.6,52.5 507.2,54.2 512.8,56.1 518.4,58.1 524.0,60.2 529.6,62.3 535.2,64.6 540.8,66.9 546.4,69.3 552.0,71.8" fill="none" stroke="#b8bfce" stroke-dasharray="7 6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><polyline points="48.0,198.0 53.6,197.9 59.2,197.5 64.8,197.1 70.4,196.4 76.0,195.6 81.6,194.7 87.2,193.6 92.8,192.4 98.4,191.1 104.0,189.6 109.6,188.1 115.2,186.4 120.8,184.7 126.4,182.9 132.0,181.0 137.6,179.0 143.2,177.0 148.8,174.9 154.4,172.8 160.0,170.6 165.6,168.4 171.2,166.2 176.8,163.9 182.4,161.7 188.0,159.4 193.6,157.2 199.2,155.0 204.8,152.8 210.4,150.6 216.0,148.4 221.6,146.4 227.2,144.3 232.8,142.3 238.4,140.4 244.0,138.6 249.6,136.8 255.2,135.0 260.8,133.2 266.4,131.4 272.0,129.5 277.6,127.7 283.2,125.9 288.8,124.2 294.4,122.5 300.0,120.8 305.6,119.3 311.2,117.8 316.8,116.4 322.4,115.1 328.0,113.8 333.6,112.4 339.2,110.9 344.8,109.4 350.4,107.8 356.0,106.2 361.6,104.6 367.2,103.0 372.8,101.3 378.4,99.6 384.0,97.9 389.6,96.1 395.2,94.4 400.8,92.7 406.4,91.0 412.0,89.3 417.6,87.6 423.2,86.0 428.8,84.4 434.4,82.8 440.0,81.3 445.6,79.8 451.2,78.3 456.8,77.0 462.4,75.7 468.0,74.4 473.6,73.3 479.2,72.2 484.8,71.2 490.4,70.3 496.0,69.5 501.6,68.8 507.2,68.3 512.8,67.8 518.4,67.5 524.0,67.3 529.6,67.2 535.2,67.1 540.8,67.1 546.4,67.0 552.0,66.9" fill="none" stroke="#ffbc63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>747 &nbsp; / &nbsp; 抬轮后六秒的俯仰角 &nbsp; · &nbsp; 灰色虚线为旧版，<span class="legend">橙色实线为新版</span>。</figcaption></figure>
+</section>
+<section id="route">
+<small>APPROACH &nbsp; / &nbsp; 09L</small><h2>偏离中线 150 米，还要绕一圈吗？</h2>
+<p>这次 747 在跑道入口前 1.68 公里请求辅助着陆。旧航迹先回头追一个固定点，累计转向 448°。现在按当前航向、高度和速度选择切入点，累计转向约 36°。同一起点到接地，模拟航程从约 3.88 公里缩短到 2.18 公里。</p>
+<figure><svg class="chart" viewBox="0 0 1000 222" role="img" aria-label="09L 俯视航迹。旧航迹在入口前盘旋，新航迹直接向中线收敛。">
+<path d="M26 81H970" stroke="#536879" stroke-dasharray="4 7"/><path d="M744 81H975" stroke="#354956" stroke-width="26"/><path d="M744 65V97" stroke="#dce4e7" stroke-width="4"/>
+<polyline points="187.2,130.7 197.2,130.0 206.7,128.6 215.5,126.1 223.5,122.5 230.7,117.9 236.8,112.3 241.8,105.8 245.5,98.7 248.0,91.2 249.1,83.4 248.8,75.7 247.1,68.1 244.2,61.0 240.1,54.6 235.0,48.9 228.9,44.2 221.7,40.5 213.7,38.1 204.8,37.0 195.4,37.4 185.7,39.2 176.0,41.9 166.5,45.3 156.9,48.9 147.4,52.6 137.9,56.1 128.4,59.4 118.8,62.4 109.2,65.2 100.1,67.9 91.5,71.3 83.5,75.4 76.3,80.4 70.0,86.2 64.7,92.8 60.6,100.1 57.7,107.9 56.1,115.9 55.8,124.1 56.8,132.1 59.0,139.9 62.5,147.2 67.1,153.8 72.6,159.6 79.0,164.4 86.2,168.1 93.9,170.7 102.2,172.0 110.8,172.0 119.5,170.5 128.1,167.6 136.3,163.6 144.4,158.9 152.2,153.6 159.9,148.2 167.7,142.8 175.5,137.5 183.4,132.4 191.4,127.5 199.5,122.7 207.6,118.1 215.8,113.5 223.9,109.0 232.1,104.7 240.4,100.7 248.8,97.0 257.4,93.7 266.1,90.9 274.9,88.6 283.9,86.7 292.9,85.3 301.9,84.3 311.0,83.6 320.1,83.1 324.6,82.9 333.5,82.4 342.5,82.0 351.5,81.7 360.4,81.4 369.3,81.2 378.3,81.1 387.2,81.1 396.1,81.1 405.0,81.1 413.8,81.2 422.7,81.2 431.6,81.3 440.5,81.3 449.4,81.3 458.2,81.3 467.1,81.3 476.0,81.3 484.8,81.3 493.7,81.2 502.6,81.2 511.4,81.1 520.3,81.1 529.1,81.0 538.0,81.0 546.9,80.9 555.7,80.9 564.6,80.9 573.4,80.9 582.3,80.9 591.1,80.9 600.0,80.9 608.8,80.9 617.5,80.9 626.3,80.9 635.0,80.9 643.6,80.9 652.2,80.9 660.7,80.9 669.2,80.9 677.6,80.9 686.0,80.9 694.2,80.9 702.4,80.9 710.6,80.9 718.6,81.0 726.6,81.0 734.5,81.0 742.3,81.0 746.2,81.0 754.0,81.0 761.6,81.0 769.2,81.0 773.0,81.0 780.4,81.0 787.8,81.1 795.2,81.1 799.5,81.1 806.1,81.1 813.3,81.1 820.5,81.1 826.2,81.1 831.2,81.1 838.3,81.1 845.4,81.1 852.4,81.1 856.0,81.1 863.0,81.1 870.0,81.1 877.0,81.1 883.3,81.0 887.5,81.0 894.5,81.0 901.5,81.0 908.4,81.0 915.4,81.0 922.4,80.9 929.3,80.9 936.3,80.9 943.2,80.9 950.1,80.9 950.8,80.9" fill="none" stroke="#b8bfce" stroke-dasharray="7 6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><polyline points="187.2,130.8 197.3,130.4 207.0,130.0 216.1,129.3 224.9,128.4 233.3,127.3 241.4,126.1 249.1,124.7 256.6,123.1 263.8,121.5 270.8,119.9 277.6,118.2 284.2,116.5 290.7,114.9 297.1,113.3 303.4,111.8 309.5,110.3 315.6,108.8 321.6,107.4 327.6,106.1 333.5,104.8 339.3,103.6 345.1,102.5 350.8,101.4 356.5,100.3 362.1,99.3 367.7,98.4 373.2,97.4 378.8,96.6 384.2,95.7 389.7,95.0 395.1,94.2 400.5,93.5 405.8,92.8 411.1,92.2 416.3,91.5 421.5,90.9 426.7,90.4 431.8,89.8 436.8,89.3 441.9,88.9 446.8,88.4 451.8,88.0 456.6,87.6 461.5,87.2 466.3,86.8 471.0,86.4 475.8,86.1 480.4,85.8 485.1,85.5 489.7,85.2 494.3,84.9 498.9,84.7 503.4,84.4 507.9,84.2 512.4,84.0 516.9,83.7 521.3,83.5 525.7,83.4 530.2,83.2 534.6,83.0 539.0,82.9 543.4,82.7 547.7,82.6 552.1,82.4 556.5,82.3 560.9,82.2 565.2,82.1 569.6,82.0 573.9,81.9 578.3,81.8 582.6,81.8 587.0,81.7 591.3,81.6 595.6,81.6 600.0,81.5 604.3,81.5 608.7,81.5 613.0,81.4 617.3,81.4 621.7,81.4 626.0,81.3 630.3,81.3 634.7,81.3 639.0,81.3 643.3,81.2 647.6,81.2 652.0,81.2 656.3,81.2 660.6,81.2 665.0,81.2 669.3,81.1 673.6,81.1 677.9,81.1 682.3,81.1 686.6,81.1 690.9,81.1 695.2,81.1 699.6,81.1 703.9,81.1 708.2,81.1 712.5,81.1 716.8,81.1 721.2,81.0 725.5,81.0 729.8,81.0 734.1,81.0 738.5,81.0 742.8,81.0 745.0,81.0 749.3,81.0 753.6,81.0 757.9,81.0 762.2,81.0 764.4,81.0 768.7,81.0 773.0,81.0 777.4,81.0 781.7,81.0 784.7,81.0 788.1,81.0 792.4,81.0 796.7,81.0 801.0,81.0 805.2,81.0 809.5,81.0 811.6,81.0 815.8,81.0 820.1,81.0 824.3,81.0 828.5,81.0 832.7,81.0 836.8,81.0 841.0,81.0 843.1,81.0 847.2,81.0 851.3,81.0 855.5,81.0 859.6,81.0 863.7,81.0 867.8,81.0 871.8,81.0 875.9,81.0 880.0,81.0 884.0,81.0 888.1,81.0 892.2,81.0 896.2,81.0 900.3,81.0 904.3,81.0 904.7,81.0" fill="none" stroke="#ffbc63" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="186" cy="131" r="5" fill="#ffbc63"/><text x="169" y="158">START</text><text x="746" y="52">09L</text>
+<path d="M788 181v6h166v-6" stroke="#8dabbc" fill="none"/><text x="850" y="171">500 m</text>
+</svg><figcaption>60 Hz &nbsp; / &nbsp; 09L 单次进近，北向上 &nbsp; · &nbsp; 灰色虚线为旧版，<span class="legend">橙色实线为新版</span>。累计转向按每帧航向变化的绝对值求和。</figcaption></figure>
+<p class="explain">按 <kbd>L</kbd> 比较附近的平行跑道，<kbd>Shift + L</kbd> 指定 18 / 36。过高或过快时会留出下降、减速的距离。落地停止后，按 <kbd>T</kbd> 滑向机位。</p>
+</section>
+<section id="exit">
+<small>2026.12.30 &nbsp; / &nbsp; 第四批 · 跑道脱离</small>
+<h2>从 09L 回到 G16</h2>
+<p>在 09L 的这次模拟里，国航 747 停稳后按 <kbd>T</kbd>，经 TC1 就能转进 G16。两条新画的 S 形引导线分别通向 T2 的 G16 和 T1 的 G06。过去要从远端折返的 2.86 公里滑行路程，这次约为 390 米。</p>
+<figure><svg class="chart" viewBox="0 0 650 284" role="img" aria-label="同一组模拟进近后，旧路线经 B 和 U1 折返，新路线经 TC1 直接前往 G16">
+<path d="M20 77H630M20 249H630M76 77V249M500 77V249" stroke="#2c4052" stroke-width="16" fill="none"/>
+<path d="M20 153H630" stroke="#374859" stroke-width="41"/>
+<path d="M20 153H630" stroke="#9caaba" stroke-dasharray="8 9"/>
+<g font-size="15"><text x="17" y="128">09L</text><text x="30" y="180">U1</text><text x="592" y="65">A</text><text x="592" y="236">B</text><text x="527" y="113">TC1</text><text x="463" y="25">G16</text></g>
+<polyline points="458.0,153.0 470.5,153.0 482.3,152.0 493.3,154.6 498.9,165.4 499.9,178.2 500.0,191.0 500.0,203.8 500.0,216.6 500.8,228.7 499.6,240.1 490.3,247.4 477.6,248.8 464.8,249.0 452.1,249.0 439.3,249.0 426.5,249.0 413.7,249.0 400.9,249.0 388.2,249.0 375.4,249.0 362.6,249.0 349.8,249.0 337.0,249.0 324.2,249.0 311.5,249.0 298.7,249.0 285.9,249.0 273.2,249.0 260.4,249.0 247.7,249.0 234.9,249.0 222.2,249.0 209.4,249.0 196.7,249.0 183.9,249.0 171.1,249.0 158.3,249.0 145.5,249.0 132.7,249.0 119.9,249.0 107.1,249.0 95.2,249.9 83.9,248.1 77.3,238.1 76.2,225.4 76.0,212.6 76.0,199.8 76.0,187.0 76.0,174.3 76.0,161.7 76.0,149.0 76.0,136.2 76.0,123.4 76.0,110.6 75.4,98.4 76.0,86.9 84.4,79.0 96.9,77.3 109.6,77.0 122.3,77.0 134.9,77.0 147.6,77.0 160.3,77.0 173.0,77.0 185.8,77.0 198.6,77.0 211.4,77.0 224.2,77.0 237.0,77.0 249.8,77.0 262.6,77.0 275.4,77.0 288.2,77.0 300.9,77.0 313.7,77.0 326.5,77.0 339.2,77.0 352.0,77.0 364.6,77.0 377.3,77.0 390.0,77.0 402.8,77.0 415.6,77.0 428.4,77.0 441.2,77.0 453.8,77.3 465.3,77.7 474.9,71.4 477.5,59.1 478.0,46.5 478.0,40.2" stroke="#b8bfce" stroke-dasharray="6 5" stroke-width="3" fill="none"/>
+<polyline points="458.0,153.0 470.5,153.0 482.3,154.0 493.3,151.4 498.9,140.6 499.8,127.9 500.0,115.2 500.5,104.2 499.2,93.1 494.2,84.0 487.2,75.6 480.8,66.6 478.4,54.4 478.0,41.8 478.0,41.8" stroke="#ffbc63" stroke-linecap="round" stroke-width="4" fill="none"/>
+<circle cx="458.0" cy="153" r="5" fill="#ffbc63"/>
+</svg><figcaption>09L &nbsp; / &nbsp; 俯视滑行轨迹 &nbsp; · &nbsp; 灰色虚线为旧版，<span class="legend">橙色实线为新版</span>。圆点为停稳后开始滑行的位置。</figcaption></figure>
+<p style="margin-top:20px">辅助着陆会根据接地点和速度判断能否赶上出口。余量不足时继续滑跑，另选前方出口。其他区域先在滑行道网络里选择机位，再计算轮迹并检查机翼净空，减少按下 <kbd>T</kbd> 后的等待。</p>
+<div class="duo">
+<figure><a href="notes/tc1-north.jpg"><img loading="lazy" src="notes/tc1-north.jpg" width="1440" height="802" alt="国航 747 经 TC1 向北转入 G16"></a><figcaption>TC1 北端 &nbsp; / &nbsp; 国航 747 · G16</figcaption></figure>
+<figure><a href="notes/tc1-sview.jpg"><img loading="lazy" src="notes/tc1-sview.jpg" width="1440" height="802" alt="新航 787 从 TC1 转向 G06"></a><figcaption>TC1 南端 &nbsp; / &nbsp; 新航 787 · G06</figcaption></figure>
+</div></section>
+<section id="gear"><small>LANDING GEAR &nbsp; / &nbsp; 收放机构</small><h2>翼根上方的杆件从哪里来？</h2>
+<p>747 的内侧撑杆跟着轮腿一起旋转，787 的侧撑杆上端离开了翼下固定点。现在 747 的撑杆绕下铰点折叠，787 的连杆跟随关节运动。两组画面都停在同一个收放位置，拖动白线可以看到原先穿出翼面的杆件。</p>
+<div class="duo"><figure class="diff">
+<div class="compare" style="--edge:73%"><img loading="lazy" src="notes/new-747.jpg" width="1440" height="802" alt="国航 747 · 翼根，更新后"><img loading="lazy" src="notes/old-747.jpg" width="1440" height="802" alt="国航 747 · 翼根，更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="73" aria-label="国航 747 · 翼根，调整旧版图片可见比例"></div>
+<figcaption><a href="notes/old-747.jpg">更新前</a><span>国航 747 · 翼根</span><a href="notes/new-747.jpg">更新后</a></figcaption>
+</figure><figure class="diff">
+<div class="compare" style="--edge:83%"><img loading="lazy" src="notes/new-787.jpg" width="1440" height="802" alt="新航 787 · 翼根，更新后"><img loading="lazy" src="notes/old-787.jpg" width="1440" height="802" alt="新航 787 · 翼根，更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="83" aria-label="新航 787 · 翼根，调整旧版图片可见比例"></div>
+<figcaption><a href="notes/old-787.jpg">更新前</a><span>新航 787 · 翼根</span><a href="notes/new-787.jpg">更新后</a></figcaption>
+</figure></div>
+<p class="explain">保留原飞机模型和涂装文件。对 26 个机型与涂装组合各采样 101 个收放位置，检查主起落架附近的翼面。</p>
+</section>
+<section id="light"><small>LIGHT &nbsp; / &nbsp; 机场光影</small><h2>白天看云，夜里看屋顶</h2>
+<p>晴天的蓝天和白云映在机身上。黄昏后，白色蒙皮的亮度随环境下降，远处的航站楼逐渐融进薄雾。入夜后天空偏蓝紫，T3C、D、E 白天的橙红色屋面转为暖橙黄。</p>
+<div class="duo"><figure class="diff">
+<div class="compare" style="--edge:43%"><img loading="lazy" src="notes/new-day.jpg" width="1440" height="802" alt="T2 · 晴天，更新后"><img loading="lazy" src="notes/old-day.jpg" width="1440" height="802" alt="T2 · 晴天，更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="43" aria-label="T2 · 晴天，调整旧版图片可见比例"></div>
+<figcaption><a href="notes/old-day.jpg">更新前</a><span>T2 · 晴天</span><a href="notes/new-day.jpg">更新后</a></figcaption>
+</figure><figure class="diff">
+<div class="compare" style="--edge:43%"><img loading="lazy" src="notes/new-droof.jpg" width="1440" height="802" alt="T3D · 屋面与天窗，更新后"><img loading="lazy" src="notes/old-droof.jpg" width="1440" height="802" alt="T3D · 屋面与天窗，更新前"><i aria-hidden="true"></i><input type="range" min="0" max="100" value="43" aria-label="T3D · 屋面与天窗，调整旧版图片可见比例"></div>
+<figcaption><a href="notes/old-droof.jpg">更新前</a><span>T3D · 屋面与天窗</span><a href="notes/new-droof.jpg">更新后</a></figcaption>
+</figure></div>
+</section>
+<section class="pair flip"><div><small>EXHAUST &nbsp; / &nbsp; 发动机尾流</small><h2>透过热气看跑道</h2>
+<p>转到机尾斜后方，观察喷口后面的标线与灯光。推力增加时，穿过热气的轮廓轻微晃动，亮点向四周散开。关车后扰动消退。</p>
+<p>镜头随视角和缩放改变景深，机鼻视角保留前方跑道的清晰度。低画质模式保留光照和薄雾，关闭景深和热扰动。</p>
+<p class="explain">尾流的光学表现参考 <a href="https://ntrs.nasa.gov/api/citations/20230010872/downloads/NASA_SP_20230010872.pdf#page=12">NASA 流场成像资料</a>。</p></div>
+<figure><a href="notes/new-wake.jpg"><img loading="lazy" src="notes/new-wake.jpg" width="1440" height="802" alt="国航 747 · 夕阳下的发动机与跑道"></a><figcaption>国航 747 · 夕阳下的发动机与跑道</figcaption></figure></section>
+<section class="pair" id="follow">
+<div><small>FOLLOW &nbsp; / &nbsp; 跟随视角</small><h2>从机尾出发</h2>
+<p>进入飞行场景默认使用 <b>Follow</b>。滚轮或双指捏合可拉近细节、拉远看全场。按住 <kbd>Shift</kbd> 滚动可微调，双击或双点回到初始构图。</p>
+<p>按 <kbd>V</kbd> 打开底部视角面板，再按 <kbd>6</kbd> 看右前舷窗，<kbd>2</kbd> 看机鼻，<kbd>0</kbd> 回到跟随。</p>
+<nav><a href="/?fly">进入机场 ↗</a><a href="/?fly&weather=midnight">午夜起飞 ↗</a></nav></div>
+<figure><a href="notes/new-default.jpg"><img loading="lazy" src="notes/new-default.jpg" width="1440" height="802" alt="Follow · 暮色中的跑道中线"></a><figcaption>Follow · 暮色中的跑道中线</figcaption></figure></section>
+
+<section class="lead">
+<small class="date">2026.12.29 &nbsp; · &nbsp; 机场、视角与进近更新</small>
+<h2>从右舷看机场</h2>
+<p>选一架汉莎 A380，从 09R 向东滑行。右侧的两台发动机之间能看到一排机尾，沿着翼尖望过去，是 T1 卫星厅和塔台。</p>
+<nav style="margin-bottom:22px"><a href="#arrival">辅助进近</a><a href="#lights">跑道灯光</a><a href="#north">T2 机位</a><a href="#east">T3 天窗</a></nav>
+<figure><a href="notes/wing.jpg"><img loading="lazy" src="notes/wing.jpg" width="1440" height="802" alt="汉莎 A380 从右前舷窗望向夜间的 T1"></a><figcaption>01 &nbsp; / &nbsp; 09R · 右前舷窗 &nbsp; · &nbsp; 点图可放大。</figcaption></figure>
+</section>
+<section class="pair">
+<div><small>CAMERA &nbsp; / &nbsp; 视角</small>
+<h2>看机翼，也能看前方</h2>
+<p>在底部相机面板选右前舷窗，就能看向右侧机翼。移除了六个舷窗视角的边框，修正水平拖动时的画面倾斜。双击画面可回到初始构图。</p>
+<p>按 <kbd>V</kbd> 或点相机图标，在屏幕下方选择视角。<kbd>6</kbd> 回到右前舷窗，<kbd>0</kbd> 切回跟随，<kbd>2</kbd> 切到机鼻。<kbd>H</kbd> 可隐藏界面。</p>
+<p>机鼻镜头固定在原机型的机鼻位置，转弯时平滑跟随航向，减小横滚。路面微振随速度变化，停车后衰减。开启系统的减少动态效果后关闭微振。</p>
+</div>
+<figure><a href="notes/camera.jpg"><img loading="lazy" width="1440" height="802" src="notes/camera.jpg" alt="底部居中的视角面板，已选中右前舷窗"></a><figcaption>02 &nbsp; / &nbsp; Camera views · Forward / Right</figcaption></figure>
+</section>
+<section class="pair flip">
+<div><small>TERMINAL 2 &nbsp; / &nbsp; 北区</small>
+<h2 id="north">每侧五架，六排共三十架</h2>
+<p>调整主楼进深、指廊长度和角度，重排四条机坪滑行通道。西、中、东三条指廊各有两排，每排五个靠桥位。端厅另设 G15 和 G16，G16 供玩家使用，保留原有选机自由。</p>
+<p>北区停场机队为 <b>10 架 787、14 架 777、7 架 A350</b>。全场共 220 架静态飞机，使用原机库的六个机型系列、13 款涂装。国航、汉莎常规和百年涂装、国泰、新航、澳航等分布在不同机坪。玩家飞机的模型、贴图、比例和起落架均未改动。货运区沿用已有的 747 和 777 涂装。</p>
+<details><summary>查看机位间距和设计依据</summary>
+<p>按机场平面每单位 10 米折算，T2 同侧相邻机位中心距为 97.5 米。从中心距中减去两架模型停稳时的半翼展之和，24 对相邻机位中最小静态余量约为 30.1 米。</p>
+<p>布局参照 <a href="https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-aerodromes-regulation-eu?erules-id=ERULES-1963177438-2221">EASA CS ADR-DSN.E.365</a> 的机位净距要求。本次测量覆盖模拟场景的静态机位和单机滑行，不包含多机动态冲突和现实机场工程审定。</p></details></div>
+<figure><a href="notes/after-five.jpg"><img loading="lazy" src="notes/after-five.jpg" width="1420" height="810" alt="T2 三座指廊与两端机位，六排双发宽体客机"></a><figcaption>03 &nbsp; / &nbsp; T2 · 西、中、东指廊及端厅</figcaption></figure>
+</section>
+<section class="pair">
+<div><small>WEST APRON &nbsp; / &nbsp; 西机坪</small><h2>沿 P11 到达远机位</h2>
+<p>T1 西侧新增 MW01 至 MW10，两排机头朝外，P11 连通 F、G。选择 MW05 或 MW10 可直接从远机位出发。这里由牵引车推出，保留远机位的空旷视野。</p>
+<p>机场地图、推出路线和机位引导使用同一组坐标。全场共有 34 个可选机位和 20 个跑道端。</p></div>
+<figure><a href="notes/after-west.jpg"><img loading="lazy" src="notes/after-west.jpg" width="1420" height="810" alt="中央塔台旁的 T1 西侧十个远机位"></a><figcaption>04 &nbsp; / &nbsp; T1 WEST · MW01 – MW10</figcaption></figure>
+</section>
+<section class="pair flip">
+<div><small>ON STAND &nbsp; / &nbsp; 入位</small><h2>前轮对线，廊桥对门</h2>
+<p>32 个可用靠桥位的引导屏会显示方向、剩余距离和 STOP。各机型按自己的前轮停止线入位，静态廊桥根据左前舱门的位置和高度对接。玩家停稳后按 <kbd>J</kbd> 接桥或收桥。</p>
+<p>机坪新增高杆灯、轮胎印、设备区标线和近机位的照明。经过跑道入口时，可以同时读到黑底黄字的滑行道编号和红底白字的跑道号。</p></div>
+<figure><a href="notes/after-screen.jpg"><img loading="lazy" src="notes/after-screen.jpg" width="1420" height="810" alt="G06 电子停机引导屏显示 B748 STOP"></a><figcaption>05 &nbsp; / &nbsp; G06 · 停机引导</figcaption></figure>
+</section>
+<section class="pair">
+<div><small>AFTER DARK &nbsp; / &nbsp; 夜航</small><h2>从日光到雨后夜色</h2>
+<p>T1、T2、T3、T5 加入分层玻璃幕墙、首层保障空间、金属屋面和天窗。五座塔台补上检修栏杆和天线。陆侧换乘区更新了雨棚、巴士与出租车。</p>
+<p><kbd>N</kbd> 切换白天、降雨、黄昏和夜间。飞行模式下按 <kbd>Shift + N</kbd> 在无雨时切换干湿道面。雨后效果作用于反光和材质，制动与操控保持原样。</p>
+<nav><a href="/?fly&wet">体验湿道面 ↗</a><a href="/?fly&low">进入轻量模式 ↗</a></nav></div>
+<figure><a href="notes/after-night.jpg"><img loading="lazy" src="notes/after-night.jpg" width="1420" height="810" alt="T1 卫星厅幕墙灯光与机坪灯下的飞机"></a><figcaption>06 &nbsp; / &nbsp; T1 · 卫星厅夜景</figcaption></figure>
+</section>
+<section class="pair flip">
+<div><small>TERMINAL 3 &nbsp; / &nbsp; 东区</small><h2 id="east">从空中看橙红屋面</h2>
+<p>T3 的 C、D、E 三座大厅恢复橙红色金属屋面。C 和 E 的屋脊在凹口处分叉，D 厅沿中央拱顶逐渐收低。三座大厅都保留原来的机位和登机桥位置。</p>
+<p>参照<a href="https://www.palram.com/project/beijing-capital-international-airport/">首都机场 T3 的天窗</a>，每个采光罩向东南抬起，侧面可见拱形玻璃、窗框和收边。</p></div>
+<figure><a href="notes/after-roofs.jpg"><img loading="lazy" src="notes/after-roofs.jpg" width="1420" height="810" alt="T3C · 弧形前缘与侧翼"></a><figcaption>07 &nbsp; / &nbsp; T3C · 弧形前缘与侧翼</figcaption></figure>
+</section>
+<section class="pair">
+<div><small>SATELLITE D &nbsp; / &nbsp; 中厅</small><h2>D 厅的 82 个天窗</h2>
+<p>沿 D 厅上空向西看，82 个天窗交错排布，远处是 E 厅。C 厅有 128 个，E 厅有 133 个。近看能看到屋面接缝、暗红分叉支柱和玻璃端墙。</p></div>
+<figure><a href="notes/after-droof.jpg"><img loading="lazy" src="notes/after-droof.jpg" width="1420" height="810" alt="T3D · 中厅与远处的 E 厅"></a><figcaption>08 &nbsp; / &nbsp; T3D · 中厅与远处的 E 厅</figcaption></figure>
+</section>
+<section class="pair flip">
+<div><small>WAYFINDING &nbsp; / &nbsp; 导向</small><h2>从主楼读到桥头</h2>
+<p>T2 出发口的编号改用独立立体字，背后是安装轨和横向百叶。指廊端头改为更小的分区标志。靠近机坪时，桥头显示机位号，滑行道边的标牌降到矮支架上。</p></div>
+<figure><a href="notes/after-letter.jpg"><img loading="lazy" src="notes/after-letter.jpg" width="1420" height="810" alt="T2 · 出发口的立体字与安装结构"></a><figcaption>09 &nbsp; / &nbsp; T2 · 出发口的立体字与安装结构</figcaption></figure>
+</section>
+<section class="pair">
+<div><small>TURNAROUND &nbsp; / &nbsp; 地勤</small><h2>在机翼前方看地勤作业</h2>
+<p>209 个停有飞机的靠桥位装上三节伸缩桥、转动桥头和检修梯，按各机型的左前舱门定位。近处可见两款油车、行李牵引车与拖斗、配餐车和客梯车。设备按机位分布，玩家的推出通道保持畅通。</p></div>
+<figure><a href="notes/after-service.jpg"><img loading="lazy" src="notes/after-service.jpg" width="1420" height="810" alt="G05 · 油车、配餐车和行李车组"></a><figcaption>10 &nbsp; / &nbsp; G05 · 油车、配餐车和行李车组</figcaption></figure>
+</section>
+<section class="pair flip">
+<div><small>TOUCHDOWN &nbsp; / &nbsp; 道面</small><h2>从接地区到停机线</h2>
+<p>橡胶沉积集中在主轮接地区，沿着滑跑方向变淡。道面加入补铺、封缝和磨损的漆面。停机位的油迹、车轮转弯痕和排水口水渍分布在各自的作业位置，幕墙底部和屋面接缝保留了雨水冲刷的痕迹。</p></div>
+<figure><a href="notes/after-paint.jpg"><img loading="lazy" src="notes/after-paint.jpg" width="1420" height="810" alt="11L · 入口后的轮迹与滑行道出口"></a><figcaption>11 &nbsp; / &nbsp; 11L · 入口后的轮迹与滑行道出口</figcaption></figure>
+</section>
+<section class="pair" id="arrival">
+<div><small>FINAL APPROACH &nbsp; / &nbsp; 第二批</small><h2>提前减速，对正中线</h2>
+<p>飞行中按 <kbd>L</kbd> 请求辅助着陆，按 <kbd>Shift + L</kbd> 选择 18 / 36。引导会比较两端的距离、转弯量和切入角，已接近中线且高度合适时直接加入最后进近。</p>
+<p>截获后自动放下起落架，沿 3° 下滑，修正侧风漂移并在近地时减小下降率。手动操纵可修正航迹，按 <kbd>Space</kbd> 可中止进近。自动进近时隐藏空中的引导框。</p>
+<p>跑道左侧的四盏下滑灯，正常为两白两红。白灯更多表示偏高，红灯更多表示偏低。</p></div>
+<figure><a href="notes/ops-slope.jpg"><img loading="lazy" src="notes/ops-slope.jpg" width="1420" height="810" alt="11L 正常进近，左侧两白两红"></a><figcaption>12 &nbsp; / &nbsp; 11L · 下滑路径指示</figcaption></figure>
+</section>
+<section class="pair flip" id="lights">
+<div><small>LIGHTING &nbsp; / &nbsp; 第二批</small><h2>从等待点辨认跑道</h2>
+<p>222 处等待位置增加交替闪烁的黄色嵌入式警戒灯。白色进近闪光顺序指向入口，接地区灯只朝进近方向显示。雨天会衰减远处的灯光，湿道面保留近处反射。开启系统的减少动态效果后，警戒灯与顺序闪光改为稳定柔光。</p>
+<p>灯光设计参考 <a href="https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap2_section_1.html">FAA AIM 机场灯光说明</a>。模拟场景为滑行道和建筑留出空隙。</p>
+<nav><a href="/?fly&weather=rain">雨天 ↗</a><a href="/?fly&weather=midnight">午夜 ↗</a></nav></div>
+<figure><a href="notes/ops-hold.jpg"><img loading="lazy" src="notes/ops-hold.jpg" width="1420" height="810" alt="UT3 等待点和 11L 警戒灯"></a><figcaption>13 &nbsp; / &nbsp; UT3 · 11L 夜间等待点</figcaption></figure>
+</section>
+</main>
+<footer><span>RJ &nbsp; / &nbsp; AIRPORT</span><a href="/credits.md">模型与素材署名</a></footer>
+<script>
+document.querySelectorAll('.samples audio').forEach(track=>track.addEventListener('play',()=>{
+  document.querySelectorAll('.samples audio').forEach(other=>{if(other!==track)other.pause()})
+}))
+const angles=document.querySelector('.replay-angles')
+const shot=document.getElementById('replay-image')
+for(const a of angles.querySelectorAll('a'))a.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+  event.preventDefault()
+  angles.querySelector('[aria-current]')?.removeAttribute('aria-current')
+  a.setAttribute('aria-current','true')
+  shot.src=a.href
+  shot.alt='747-8 接地前的'+a.textContent+'视角'
+  document.getElementById('replay-open').href=a.href
+  document.getElementById('replay-caption').textContent=a.textContent+'　·　747-8 接地前'
+})
+const seat=document.getElementById('seat-image')
+for(const a of document.querySelectorAll('.seats a'))a.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+  event.preventDefault()
+  document.querySelector('.seats [aria-current]')?.removeAttribute('aria-current')
+  a.setAttribute('aria-current','true')
+  seat.src=a.href
+  seat.alt=a.textContent+' 驾驶舱'
+  document.getElementById('seat-open').href=a.href
+  document.getElementById('seat-caption').textContent=a.textContent+'　·　'+a.dataset.caption
+})
+</script>
+<script>
+for (const slider of document.querySelectorAll('.compare input')) {
+  const refresh = () => slider.parentElement.style.setProperty('--edge', slider.value + '%')
+  slider.addEventListener('input', refresh)
+  refresh()
+}
+</script>
+</html>

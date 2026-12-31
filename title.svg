@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 227" role="img" aria-label="Romeo Juliet One">
+  <defs>
+    <path id="R" fill-rule="evenodd" d="M0 100V0h50q29 0 29 28v9q0 21-17 26l22 37H55L36 67H25v33zM25 20v27h19q10 0 10-10v-7q0-10-10-10z"/>
+    <path id="O" fill-rule="evenodd" d="M0 32Q0-1 33-1h21q33 0 33 33v36q0 33-33 33H33Q0 101 0 68zm26 2v32q0 13 13 13h9q13 0 13-13V34q0-13-13-13h-9q-13 0-13 13z"/>
+    <path id="M" d="M0 100V0h33l21 58L76 0h32v100H84V39L63 94H44L24 39v61z"/>
+    <path id="E" d="M0 0h70v21H25v18h39v20H25v20h46v21H0z"/>
+    <path id="J" d="M0 66h24v5q0 8 9 8h7q9 0 9-10V0h26v72q0 29-31 29H30Q0 101 0 74z"/>
+    <path id="U" d="M0 0h26v66q0 13 13 13h8q12 0 12-13V0h26v68q0 33-32 33H32Q0 101 0 68z"/>
+    <path id="L" d="M0 0h26v78h42v22H0z"/>
+    <path id="I" d="M0 0h26v100H0z"/>
+    <path id="T" d="M0 0h82v22H54v78H28V22H0z"/>
+    <path id="N" d="M0 100V0h27l36 59V0h24v100H61L24 41v59z"/>
+  </defs>
+  <g fill="#f8fbff" transform="translate(19 2) skewX(-9)">
+    <use href="#R"/><use href="#O" x="93"/><use href="#M" x="194"/><use href="#E" x="318"/><use href="#O" x="400"/>
+  </g>
+  <g fill="#f8fbff" transform="translate(16 124) skewX(-9)">
+    <use href="#J"/><use href="#U" x="90"/><use href="#L" x="190"/><use href="#I" x="269"/><use href="#E" x="311"/><use href="#T" x="390"/>
+    <g fill="#ffc76b"><use href="#O" x="508"/><use href="#N" x="609"/><use href="#E" x="712"/></g>
+  </g>
+</svg>

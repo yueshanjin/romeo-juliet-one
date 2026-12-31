@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  
+  <title>Romeo Juliet One · Flight Simulator</title>
+  <meta name="description" content="Fly a 747-8 from runway 09L, explore the islands, and bring it home. Start with a guided flight or take full manual control.">
+  <meta name="theme-color" content="#0a1b32">
+  <link rel="canonical" href="https://fly.robertjin.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Romeo Juliet One · Flight Simulator">
+  <meta property="og:description" content="Fly a 747-8 from runway 09L, explore the islands, and bring it home. Start with a guided flight or take full manual control.">
+  <meta property="og:image" content="https://fly.robertjin.com/og.jpg">
+  <meta property="og:image:alt" content="Romeo Juliet One over runway 09L">
+  <meta property="og:url" content="https://fly.robertjin.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/touch.png">
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/nunito-latin-wght-normal.woff2" crossorigin>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Romeo Juliet One","url":"https://fly.robertjin.com/","description":"Fly a 747-8 from runway 09L, explore the islands, and bring it home. Start with a guided flight or take full manual control.","genre":"Flight simulation","gamePlatform":"Web browser","image":"https://fly.robertjin.com/og.jpg","author":{"@type":"Person","name":"Robert Jin","url":"https://robertjin.com/"}}</script>
+  <script type="module" crossorigin src="/assets/index-BtIAZAkY.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Ck_s5Z_1.css">
+</head>
+<body class="flight-site">
+  <a class="skip" href="#lite">Skip to flight guide</a>
+
+  <!-- The 3D world -->
+  <div id="stage" aria-hidden="true"><canvas id="gl" tabindex="-1"></canvas></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Loader / title card -->
+  <section id="intro" class="intro" aria-label="Welcome">
+    
+    <nav class="intro-nav" aria-label="Flight resources">
+      <div class="rj-sign"><img class="rj-wing" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20136%2084'%20role='img'%20aria-label='Romeo%20Juliet%20One'%3e%3cdefs%3e%3clinearGradient%20id='air'%20x2='.9'%20y2='1'%3e%3cstop%20stop-color='%23ffffff'/%3e%3cstop%20offset='.55'%20stop-color='%23f2f8ff'/%3e%3cstop%20offset='1'%20stop-color='%2374c0ff'/%3e%3c/linearGradient%3e%3clinearGradient%20id='sun'%20x2='.35'%20y2='1'%3e%3cstop%20stop-color='%23ffe3a2'/%3e%3cstop%20offset='1'%20stop-color='%23ffac46'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='url(%23air)'%20d='M1%2018%2093%2012%2070%2030H29Q19%2030%2013%2026ZM25%2039%2091%2034%2077%2049H52Q41%2049%2035%2045ZM47%2058%2079%2055%2069%2070H65Q60%2070%2056%2066Z'/%3e%3cpath%20fill='url(%23sun)'%20d='m79%2029%2030-24h25L99%2079H73l25-52z'/%3e%3c/svg%3e" alt="" width="68" height="42"><span>RJ1</span></div>
+      <a href="/airport/" target="_blank" rel="noopener">Flight log</a>
+      <button id="to-lite">Flight guide</button>
+      <button id="intro-mood" aria-label="Change time and weather" title="Change time and weather (N)" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.4 2.4m11.2 11.2L20 20M4 20l2.4-2.4M17.6 6.4 20 4"/></svg>
+      </button>
+    </nav>
+    <div class="intro-inner">
+      
+      <h1 class="intro-title"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20800%20227'%20role='img'%20aria-label='Romeo%20Juliet%20One'%3e%3cdefs%3e%3cpath%20id='R'%20fill-rule='evenodd'%20d='M0%20100V0h50q29%200%2029%2028v9q0%2021-17%2026l22%2037H55L36%2067H25v33zM25%2020v27h19q10%200%2010-10v-7q0-10-10-10z'/%3e%3cpath%20id='O'%20fill-rule='evenodd'%20d='M0%2032Q0-1%2033-1h21q33%200%2033%2033v36q0%2033-33%2033H33Q0%20101%200%2068zm26%202v32q0%2013%2013%2013h9q13%200%2013-13V34q0-13-13-13h-9q-13%200-13%2013z'/%3e%3cpath%20id='M'%20d='M0%20100V0h33l21%2058L76%200h32v100H84V39L63%2094H44L24%2039v61z'/%3e%3cpath%20id='E'%20d='M0%200h70v21H25v18h39v20H25v20h46v21H0z'/%3e%3cpath%20id='J'%20d='M0%2066h24v5q0%208%209%208h7q9%200%209-10V0h26v72q0%2029-31%2029H30Q0%20101%200%2074z'/%3e%3cpath%20id='U'%20d='M0%200h26v66q0%2013%2013%2013h8q12%200%2012-13V0h26v68q0%2033-32%2033H32Q0%20101%200%2068z'/%3e%3cpath%20id='L'%20d='M0%200h26v78h42v22H0z'/%3e%3cpath%20id='I'%20d='M0%200h26v100H0z'/%3e%3cpath%20id='T'%20d='M0%200h82v22H54v78H28V22H0z'/%3e%3cpath%20id='N'%20d='M0%20100V0h27l36%2059V0h24v100H61L24%2041v59z'/%3e%3c/defs%3e%3cg%20fill='%23f8fbff'%20transform='translate(19%202)%20skewX(-9)'%3e%3cuse%20href='%23R'/%3e%3cuse%20href='%23O'%20x='93'/%3e%3cuse%20href='%23M'%20x='194'/%3e%3cuse%20href='%23E'%20x='318'/%3e%3cuse%20href='%23O'%20x='400'/%3e%3c/g%3e%3cg%20fill='%23f8fbff'%20transform='translate(16%20124)%20skewX(-9)'%3e%3cuse%20href='%23J'/%3e%3cuse%20href='%23U'%20x='90'/%3e%3cuse%20href='%23L'%20x='190'/%3e%3cuse%20href='%23I'%20x='269'/%3e%3cuse%20href='%23E'%20x='311'/%3e%3cuse%20href='%23T'%20x='390'/%3e%3cg%20fill='%23ffc76b'%3e%3cuse%20href='%23O'%20x='508'/%3e%3cuse%20href='%23N'%20x='609'/%3e%3cuse%20href='%23E'%20x='712'/%3e%3c/g%3e%3c/g%3e%3c/svg%3e" width="800" height="227" alt="Romeo Juliet One"></h1>
+      <p class="intro-sub">Flight Simulator</p>
+      <div class="intro-actions">
+        <button type="button" id="takeoff" disabled>Choose aircraft
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </button>
+        <button type="button" id="first-flight" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 12 8-12 8z"/></svg>First flight
+        </button>
+        <button id="drive-off" hidden disabled>Drive</button>
+        <button id="sail-off" hidden disabled>Sail</button>
+      </div>
+      <div class="picker" id="picker" hidden>
+        <section id="flight-welcome" aria-label="First flight" hidden>
+          <div><strong>First flight?</strong><span>Take off, turn and return in a 747-8.</span></div>
+          <button type="button" id="start-quick">Start tutorial</button>
+          <button type="button" id="skip-quick">Skip</button>
+        </section>
+        <div class="picker-head"><button class="picker-back" type="button" aria-label="Back">←</button><p class="picker-title"></p><a class="edition-credits" href="/credits.md" target="_blank" rel="noopener" hidden>Model credits</a></div>
+        <div class="picker-row" role="list"></div>
+        <div id="course-pick" hidden>
+          <label class="course-select"><span>Circuit</span><select id="start-course" aria-label="Starting circuit"></select></label>
+          <a class="gp-grid-link" href="/worldgp/">World GP <span aria-hidden="true">›</span></a>
+          <label id="race-pick"><input type="checkbox" id="race-choice"> Multiplayer</label>
+        </div>
+        <div id="flight-options" hidden></div>
+        <div id="power-picker" hidden>
+          <span>Throttle</span>
+          <button type="button" data-power="0">0%</button>
+          <button type="button" data-power="0.2">20%</button>
+          <button type="button" data-power="0.7">70%</button>
+          <button type="button" data-power="1">100%</button>
+          <label hidden>Location <select id="start-location"></select></label>
+          <label id="practice-final" hidden><input type="checkbox"> Start on final</label>
+        </div>
+      </div>
+      <div class="intro-loader">
+        <div class="intro-progress" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <p class="intro-status">Preparing the flight deck…</p>
+      </div>
+    </div>
+    
+    <div class="intro-foot">
+      <span class="desk"><kbd>Enter</kbd> Quick flight &emsp; <kbd>V</kbd> Cameras &emsp; <kbd>I</kbd> Controls</span>
+      <span class="mob">Pull back to climb</span>
+      <a href="https://robertjin.com/" target="_blank" rel="noopener">Robert Jin ↗</a>
+    </div>
+  </section>
+
+  <!-- HUD -->
+  <header class="hud-top" hidden>
+    <button class="brand" id="btn-home" type="button" aria-label="Back to the start" title="Back to the start">
+      
+      <img class="rj-wing" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20136%2084'%20role='img'%20aria-label='Romeo%20Juliet%20One'%3e%3cdefs%3e%3clinearGradient%20id='air'%20x2='.9'%20y2='1'%3e%3cstop%20stop-color='%23ffffff'/%3e%3cstop%20offset='.55'%20stop-color='%23f2f8ff'/%3e%3cstop%20offset='1'%20stop-color='%2374c0ff'/%3e%3c/linearGradient%3e%3clinearGradient%20id='sun'%20x2='.35'%20y2='1'%3e%3cstop%20stop-color='%23ffe3a2'/%3e%3cstop%20offset='1'%20stop-color='%23ffac46'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='url(%23air)'%20d='M1%2018%2093%2012%2070%2030H29Q19%2030%2013%2026ZM25%2039%2091%2034%2077%2049H52Q41%2049%2035%2045ZM47%2058%2079%2055%2069%2070H65Q60%2070%2056%2066Z'/%3e%3cpath%20fill='url(%23sun)'%20d='m79%2029%2030-24h25L99%2079H73l25-52z'/%3e%3c/svg%3e" alt="" width="68" height="42"><span class="brand-text"><span class="bt-name">Romeo Juliet One</span><span class="bt-sub">Flight Simulator</span></span></button>
+    <nav class="hud-actions" aria-label="World controls">
+      <button class="chip icon" id="btn-help" aria-label="Controls (I)" title="Controls (I)" aria-expanded="false" aria-controls="help"><b class="i-glyph">i</b></button>
+      <button class="chip icon" id="btn-views" type="button" aria-label="Camera views (V)" title="Camera views (V)" aria-expanded="false" aria-controls="views" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h3l1.7-2.8h6.6L17 6.5h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4.1"/></svg>
+      </button>
+      <button class="chip" id="btn-switch" aria-label="Switch vehicle (M)" aria-expanded="false" aria-controls="switcher">Vehicles</button>
+      <button class="chip" id="btn-map" aria-label="Places">Places</button>
+      <button class="chip icon" id="btn-mood" aria-label="Time and weather (N)" title="Daylight, rain, sunset and midnight (N)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+      <button class="chip icon on" id="btn-petals" aria-label="Falling petals on" title="Falling petals">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c-4-2.5-6-5.6-6-9 0-3 2.6-5 6-6.5 3.4 1.5 6 3.5 6 6.5 0 3.4-2 6.5-6 9z"/><path class="w" d="M12 19.5V8"/></svg>
+      </button>
+      <button class="chip icon" id="btn-sound" aria-label="Sound off" title="Sound">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.8a7.6 7.6 0 0 1 0 10.4"/></svg>
+      </button>
+      <button class="chip" id="btn-lite">Guide</button>
+    </nav>
+  </header>
+  <section id="views" class="help" role="dialog" aria-label="Camera views" hidden>
+    <div class="sw-head"><p class="sw-title">Camera views</p><button class="sw-close" type="button" aria-label="Close camera views">×</button></div>
+    <div class="view-grid"></div>
+    <div class="view-tools">
+      <button type="button" id="hide-hud" aria-keyshortcuts="H"><kbd>H</kbd> Hide HUD</button>
+      <button type="button" id="start-replay" aria-keyshortcuts="B" hidden><kbd>B</kbd> Instant replay</button>
+      <span>Tap the scene to restore</span>
+    </div>
+    <p class="help-foot">Scroll or pinch to zoom · Double-tap to reset</p>
+  </section>
+  <div class="help" id="help" role="dialog" aria-label="Controls" hidden>
+    <div class="sw-head"><p class="sw-title help-title">Controls</p><button class="sw-close" type="button" aria-label="Close">×</button></div>
+    <div id="flight-help" hidden></div>
+    <dl></dl>
+    <p class="help-foot">Press <kbd>I</kbd> again to hide · <a href="/airport/" target="_blank" rel="noopener">Airport updates</a></p>
+  </div>
+  <div class="switcher" id="switcher" role="dialog" aria-label="Switch vehicle" hidden>
+    <div class="sw-head"><button class="picker-back sw-back" type="button" aria-label="Back to vehicles" hidden>←</button><p class="sw-title">Switch vehicle</p><a class="edition-credits" href="/credits.md" target="_blank" rel="noopener" hidden>Model credits</a><button class="sw-close" type="button" aria-label="Close">×</button></div>
+    <section><p class="sw-label">Aircraft</p><div class="picker-row" data-sw="fly" role="list"></div></section>
+    <section><p class="sw-label">Cars</p><div class="picker-row" data-sw="drive" role="list"></div></section>
+    <section><p class="sw-label">Boats</p><div class="picker-row" data-sw="sail" role="list"></div></section>
+  </div>
+
+  <div class="hint" hidden><kbd>←</kbd><kbd>→</kbd> turn · <kbd>↓</kbd> climb · <kbd>↑</kbd> descend · <kbd>E</kbd> faster · <kbd>Enter</kbd> open · <kbd>L</kbd> land · <kbd>G</kbd> gear · <kbd>T</kbd> stand · <kbd>R</kbd> runway · <kbd>V</kbd> cameras · <kbd>M</kbd> vehicles</div>
+
+  <div id="ground-actions" role="group" aria-label="Ground controls" hidden>
+    <button id="engines" type="button" aria-keyshortcuts="K"><kbd>K</kbd> <span aria-live="polite">Shut down</span></button>
+    <button id="jetbridge" type="button" aria-keyshortcuts="J" hidden><kbd>J</kbd> <span>Jet bridge</span></button>
+    <button id="to-stand" type="button"><kbd>T</kbd> Taxi to stand</button>
+    <button id="to-cross" type="button" hidden>18 / 36</button>
+    <button id="to-runway" type="button"><kbd>R</kbd> Taxi to runway</button>
+    <button id="depart" type="button"><kbd>Enter</kbd> Take off</button>
+  </div>
+  <button type="button" class="reheat" id="reheat" aria-pressed="false" aria-keyshortcuts="F" hidden>
+    <kbd>F</kbd> Afterburner <span>Off</span>
+  </button>
+  <div class="speedometer" id="speedometer" aria-label="Ground speed" hidden>
+    <svg viewBox="0 0 120 85" aria-hidden="true">
+      <path d="M11 73A51 51 0 1 1 109 73" pathLength="100"/>
+      <path d="M11 73A51 51 0 1 1 109 73" pathLength="100" class="speed-arc"/>
+      <path d="M19 71A43 43 0 1 1 101 71" pathLength="100" class="speed-ticks"/>
+    </svg>
+    <strong>0</strong><small>km/h</small>
+    <button type="button" id="race-button" aria-haspopup="dialog">Multiplayer</button>
+    <button type="button" id="recover" title="Recover car (R)" aria-keyshortcuts="R">↻ Recover</button>
+    <button type="button" id="assist" title="Cycle driving assist (Y)" aria-keyshortcuts="Y">Assist · High</button>
+  </div>
+  <dialog id="race-panel" aria-labelledby="race-title">
+    <header><span class="race-flag" aria-hidden="true"></span><span id="race-course">Spa-Francorchamps</span><span id="race-km">7.004 km</span></header>
+    <h2 id="race-title">Multiplayer</h2>
+    <form id="race-setup">
+      <div class="race-pick"><img id="race-card" alt=""><div><small>Your car</small><b id="race-model"></b></div></div>
+      <label>Driver name<input id="race-name" autocomplete="off" maxlength="16" placeholder="Driver"></label>
+      <button type="button" id="race-create" class="race-primary">Create room</button>
+      <label for="race-code">Have an invite?</label>
+      <div class="race-pair"><input id="race-code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="Room code"><button id="race-join">Join</button></div>
+    </form>
+    <section id="race-session" hidden>
+      <div id="race-invite">
+        <div class="race-pair"><b id="race-key"></b><button id="race-copy">Copy invite</button></div>
+        <small id="race-net"></small>
+      </div>
+      <div class="race-pair"><b id="race-count"></b><div class="race-length">Laps <button data-laps="1">1</button><button data-laps="3">3</button><button data-laps="5">5</button></div></div>
+      <ol id="race-roster"></ol>
+      <button id="race-action" class="race-primary"></button>
+    </section>
+    <div id="race-exit" hidden><button id="race-retire" class="race-primary">Leave race</button></div>
+    <p id="race-status" role="status"></p>
+    <button type="button" id="race-close">Back to solo</button>
+  </dialog>
+  <aside id="race-hud" hidden>
+    <div><b id="race-place"></b><time id="race-clock"></time></div>
+    <strong id="race-lap"></strong>
+    <ol id="race-order"></ol>
+    <small id="race-grace"></small>
+  </aside>
+  <div id="race-lights" role="status" hidden><i></i><i></i><i></i><i></i><i></i></div>
+  <!-- Landing guidance -->
+  <aside id="pilot-card" aria-label="Flight instruments" hidden>
+    <div class="pilot-head"><strong id="pilot-mode"></strong><span id="pilot-cue"></span></div>
+    <div class="pilot-values"><span>THR<b></b></span><span>KT<b></b></span><span>PITCH<b></b></span><span>FT AFE<b></b></span></div>
+    <div class="lever-rail"><i id="lever-fill"></i></div>
+    <section id="quick-lesson" aria-label="First flight tutorial" hidden>
+      <div class="lesson-bar">First flight <span id="quick-count"></span><button type="button" id="exit-quick">Skip</button></div>
+      <progress id="quick-progress" aria-label="Completed actions" max="5" value="0"></progress>
+      <div aria-live="polite" aria-atomic="true"><h2 id="quick-title"></h2><p id="quick-note"></p></div>
+      <button type="button" id="quick-action" hidden></button>
+    </section>
+    <section id="lesson" aria-label="Flight tutorial" hidden>
+      <div class="lesson-bar">Flight tutorial <span id="lesson-count"></span><button id="end-lesson" aria-label="Skip tutorial">Skip</button></div>
+      <div aria-live="polite"><h2 id="lesson-title"></h2><p id="lesson-task"></p></div>
+      <div class="lesson-actions"><button id="lesson-prev">← Back</button><button id="lesson-resume" hidden>Live</button><button id="lesson-next">Next →</button></div>
+    </section>
+  </aside>
+  <div class="flight" id="flight" hidden>
+    <span class="f-kicker">Final approach</span>
+    <span class="f-glide"><i></i></span>
+    <span class="f-text"></span>
+    <span class="f-act"><kbd>Space</kbd> go around</span>
+  </div>
+
+  <!-- Proximity prompt -->
+  <button class="prompt" id="prompt" hidden>
+    <span class="p-kicker"></span>
+    <span class="p-title"></span>
+    <span class="p-act"><kbd>Enter</kbd> open</span>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="timer" id="timer" hidden></div>
+  <div class="radio" id="radio" aria-live="polite" aria-label="Radio" hidden></div>
+
+  <!-- In-world labels -->
+  <div id="labels" aria-hidden="true"></div>
+
+  <!-- Minimap -->
+  <div class="minimap" hidden><canvas id="minimap" width="300" height="300" aria-label="Map"></canvas></div>
+
+  <!-- Touch controls -->
+  <div class="touch" hidden>
+    <div class="stick" aria-label="Flight stick"><i></i></div>
+    <button id="manual-brake" type="button" hidden>Brake</button>
+    <div class="throttle roll-controls" hidden>
+      <button id="roll-power" type="button" aria-label="Cycle thrust">100%</button>
+      <button id="roll-abort" type="button">Abort</button>
+    </div>
+    <div class="throttle">
+      <button data-throttle="1" aria-label="Faster">↑</button>
+      <button data-throttle="-1" aria-label="Slower">↓</button>
+      <button class="gear-btn" type="button" aria-label="Landing gear">Gear</button>
+    </div>
+  </div>
+
+  <!-- Content panel -->
+  <aside class="panel" id="panel" inert aria-hidden="true" aria-labelledby="panel-title" tabindex="-1">
+    <button class="panel-close" aria-label="Close">×</button>
+    <div class="panel-body"></div>
+  </aside>
+
+  <!-- Places menu -->
+  <div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Places">
+    <div class="menu-inner">
+      <button class="panel-close" aria-label="Close">×</button>
+      <p class="menu-kicker">Places</p>
+      <ol class="menu-list" id="menu-places"></ol>
+      <button class="menu-land" data-action="land">Land at the airfield <span>L</span></button>
+      <button class="menu-land" data-action="land" data-cross>Land on 18 / 36 <span>Shift + L</span></button>
+      <p class="menu-kicker">The archipelago <span id="menu-stamps"></span></p>
+      <ul class="menu-cities" id="menu-cities"></ul>
+      <p class="menu-kicker">Northern mainland <span id="region-count"></span></p>
+      <ul class="menu-cities" id="menu-regions"></ul>
+      <p class="menu-kicker">Logbook</p>
+      <ul class="menu-log" id="menu-log"></ul>
+      <p class="menu-foot">Choose a place and the plane flies itself there. Touch any control to take over.</p>
+    </div>
+  </div>
+
+  <!-- The readable page: fallback for small or low-power devices, and for anyone who prefers reading. -->
+  <main id="lite" class="lite" tabindex="-1"></main>
+
+  
+  <template id="flight-guide">
+    <div class="crew">
+      <header><img class="rj-wing" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20136%2084'%20role='img'%20aria-label='Romeo%20Juliet%20One'%3e%3cdefs%3e%3clinearGradient%20id='air'%20x2='.9'%20y2='1'%3e%3cstop%20stop-color='%23ffffff'/%3e%3cstop%20offset='.55'%20stop-color='%23f2f8ff'/%3e%3cstop%20offset='1'%20stop-color='%2374c0ff'/%3e%3c/linearGradient%3e%3clinearGradient%20id='sun'%20x2='.35'%20y2='1'%3e%3cstop%20stop-color='%23ffe3a2'/%3e%3cstop%20offset='1'%20stop-color='%23ffac46'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath%20fill='url(%23air)'%20d='M1%2018%2093%2012%2070%2030H29Q19%2030%2013%2026ZM25%2039%2091%2034%2077%2049H52Q41%2049%2035%2045ZM47%2058%2079%2055%2069%2070H65Q60%2070%2056%2066Z'/%3e%3cpath%20fill='url(%23sun)'%20d='m79%2029%2030-24h25L99%2079H73l25-52z'/%3e%3c/svg%3e" alt="" width="68" height="42"><strong>Romeo Juliet One</strong></header>
+      <h1>Flight guide</h1>
+      <div id="unavailable" hidden><p>The simulator needs WebGL 2 and a working connection. Enable hardware acceleration or open this page in another browser.</p><a href="/?fly">Try again</a></div>
+      <button id="lite-world" type="button">Return to simulator</button>
+      <h2>First flight</h2>
+      <p>Choose <b>First flight</b> for a five-step lesson in the Air China 747-8. You’ll start on runway 09L with the engines running. Select <b>Skip</b> to finish the lesson at any time.</p>
+      <h2>Flying in Easy mode</h2>
+      <dl>
+        <dt>Enter</dt><dd>Start your takeoff roll.</dd>
+        <dt>↓ &nbsp; ↑</dt><dd>Pull back to climb. Push forward to descend.</dd>
+        <dt>← &nbsp; →</dt><dd>Bank left or right with short presses.</dd>
+        <dt>G</dt><dd>Raise or lower the landing gear.</dd>
+        <dt>L</dt><dd>Request a guided landing.</dd>
+        <dt>V &nbsp; / &nbsp; I</dt><dd>Choose a camera or see all controls.</dd>
+      </dl>
+      <nav><a href="/airport/tutorial.html">中文飞行教程</a><a href="/airport/">Flight log</a><a href="https://robertjin.com/">Robert Jin ↗</a></nav>
+    </div>
+  </template>
+  <noscript><style>#intro{display:none}</style><p>Enable JavaScript to fly Romeo Juliet One. <a href="/airport/tutorial.html">Flight guide</a></p></noscript>
+  <aside id="map-credit" hidden><a id="geo-source" href="/atlas/deltas/README.txt" target="_blank" rel="noopener">OpenFreeMap · OpenMapTiles</a> · <a id="geo-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></aside>
+</body>
+</html>
