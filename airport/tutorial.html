@@ -52,11 +52,12 @@ footer .wrap{padding-block:27px}footer a{font-size:14px}
 <button data-mode="easy" aria-pressed="true">Easy</button><button data-mode="medium" aria-pressed="false">Medium</button><button data-mode="hard" aria-pressed="false">Hard</button>
 </div><a class="fly" href="/?fly&amp;lesson&amp;flightMode=easy">进入 Easy 练习 ↗</a></div>
 <p id="desc" aria-live="polite"></p>
+<aside><b>用手机或 iPad？</b> 默认选中 Tilt。按提示授权后，保持舒适的握姿，等右下角显示 Re-centre。左手调油门，压低右边缘向右转，把屏幕上缘朝自己倾斜就能抬头。点 Stick 可换用摇杆。<a href="#motion">查看触屏操作 ↓</a></aside>
 <section><small>01 &nbsp; PREPARE</small><div>
 <h2>选一架飞机，认清四个读数</h2>
 <ol>
 <li>要练完整流程，先选 Easy、Medium 或 Hard，点对应的练习入口，保持 <b>Flight tutorial</b> 勾选。先选位置，再选 <b>747-8 → Air China</b>，选好涂装就会进入场景。第一次建议从 <b>Runway 09L</b> 开始。</li>
-<li>看左上角的面板。<b>Thrust</b> 显示油门百分比，<b>Speed · kt</b> 是地速（节），<b>Pitch</b> 是俯仰角，<b>Ft AFE</b> 是高于机场道面的高度（英尺）。</li>
+<li>看左上角的面板。<b>Thrust</b> 显示油门百分比，<b>GS kt</b> 是地速（节），<b>Pitch</b> 是俯仰角，<b>AFE ft</b> 是高于机场道面的高度（英尺）。</li>
 <li>点右上角的喇叭打开声音，听机组报数。教程会跟着操作前进。用 Back 和 Next 翻页，点 Live 回到当前步骤。关闭后按 <kbd>I</kbd>，选 Start tutorial 重新打开。</li>
 </ol>
 <aside>想从廊桥开始，可以改选 Stand。Easy 的位置菜单在选择 0% 后出现。停稳时按 <kbd>J</kbd> 接上或撤回可用的廊桥，按 <kbd>K</kbd> 启动发动机，等启动完成再按 <kbd>R</kbd> 推出并滑向跑道。途中先别打方向，等飞机对正。<kbd>Shift</kbd> + <kbd>R</kbd> 可从机位滑向交叉跑道。</aside>
@@ -122,6 +123,7 @@ footer .wrap{padding-block:27px}footer a{font-size:14px}
 <li data-for="medium hard">手动滑行时，小幅加油门，用左右箭头转向，<kbd>Space</kbd> 刹车。油门归零后可按 <kbd>Q</kbd> 倒车。</li>
 <li data-for="medium">请求自动滑行前，先收油到 0%。</li>
 <li data-for="hard">Hard 也能自动滑行。找到路线后，系统会先收油。途中按方向键、调油门或踩刹车可接管。对正跑道后保持怠速，等你按 <kbd>W</kbd> 加速。</li>
+<li data-for="hard">冲出跑道后仍由你操纵。想返回道面，可以将油门拉到 0%，按住 Brake 或 <kbd>Space</kbd> 减速，再低速转回。草地和水面的阻力更大。</li>
 <li>按 <kbd>B</kbd> 进入最近两分钟的回放。按 Space 暂停，左右箭头跳 5 秒，按住 Shift 改为 1 秒。上下箭头调播放速度，V 换镜头。B 或 Esc 回到实时飞行。</li>
 </ol>
 </div></section>
@@ -137,12 +139,17 @@ footer .wrap{padding-block:27px}footer a{font-size:14px}
 <dt>Fly this route</dt><dd>试试先起飞，再选 Lamplight Point。Easy 和 Medium 会引导你前往灯塔，给方向、俯仰或油门输入可接管。Hard 只给航线提示，按左右键把航向对准目标方位。点剩余距离旁的 × 可取消航线。</dd>
 <dt>Teleport</dt><dd>想直接看目的地，选 Teleport。等地形加载好，飞机会在目的地上空平飞，垂直起降机则悬停。数字显示已准备好的街区数和所需总数。加载时仍可取消，到达后即可手动操纵。</dd>
 <dt>探索地图</dt><dd>拖动平移，滚轮、双击或双指缩放。四角按钮回到全图，准星定位自己的飞机。选城市后点 Explore viewpoints 查看观景点，选外岛后点 Location details 查看介绍。</dd>
-<dt>触屏</dt><dd>左摇杆向下拉起、向上压低，左右转向。右侧上下按钮增减推力，Gear 收放起落架。独立油门模式下用 Brake 刹车。点相机换视角或进入回放，双指缩放。</dd>
+<dt id="hangar">机库冷启动</dt><dd>在机型选择页的起点列表搜索 <b>H01</b>，选择 <b>Hangar H01</b>。Easy 模式先选 0% 起步。也可以在机场地图里搜索 H01。保持油门为零，按 <b>K</b> 或点 <b>Start engines</b>，等发动机就绪，再点 <b>Taxi to runway</b>。飞机沿黄线向前滑出，接入滑行道 C。</dd>
+<dt id="volume">音量与电台</dt><dd>点上方扬声器旁的四条竖线，拖动 <b>Volume</b> 滑条，或点 − 和 + 微调。调至 0% 即静音。再点扬声器恢复上次音量。塔台、地面和飞行员使用英文通话，静音时仍可看字幕。</dd>
+<dt id="motion">Tilt</dt><dd>Tilt 下右侧隐藏摇杆，保留 <b>Re-centre</b>。在 Easy 的 09L 起点点 Take off。Hard 则手动将左侧油门杆推至 100%。保持左右平衡，看到 Rotate 提示后，将屏幕上缘缓慢向自己倾斜，抬头离地。回到开始时的握姿，再试着略微压低一侧转弯。横竖屏切换后握稳片刻，让设备重新校准。换了坐姿也可以点 <b>Re-centre</b> 手动校准。</dd>
+<dt>Stick</dt><dd>点右侧 Stick，向下拉摇杆抬头，向上推低头，左右控制转向。设备没有运动数据时会自动切回摇杆。可点 Tilt 重试。</dd>
+<dt>左侧推力杆</dt><dd>上下拖动改变油门。Hard 松手保持设定，Medium 松手后逐渐接回推力辅助。推力表的青绿色弧线显示油门设定，白色指针显示发动机响应。Easy 滑跑用 20%、70%、100% 三档。在 Medium 或 Hard 下按住 Brake 刹车。</dd>
+<dt>起落架与视角</dt><dd>轻点 Gear 收放起落架。图标呈琥珀色时起落架正在移动，青绿色表示放下，灰色表示收起。点相机换视角或进入回放，双指缩放。</dd>
 <dt>垂直起降</dt><dd>垂直起降机保留独立操作。W/S 前后，A/D 平移，左右键转向，E/Q 升降，L 降落。</dd>
 </dl>
 </div></section>
 </main>
-<footer><div class="wrap"><a href="/airport/#archipelago">查看本次更新</a><a class="fly" href="/?fly&amp;lesson&amp;flightMode=easy">进入 Easy 练习 ↗</a></div></footer>
+<footer><div class="wrap"><a href="/airport/#instruments">查看本次更新</a><a class="fly" href="/?fly&amp;lesson&amp;flightMode=easy">进入 Easy 练习 ↗</a></div></footer>
 <script>
 const descriptions={
  easy:'Easy 保留原来的操作。选好起飞推力后，按提示拉杆，返场可以用 L 引导。',

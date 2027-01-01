@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="/favicon.svg"><title>Romeo Juliet One · 起飞改平与航线选择 · RJ Airport 更新日志</title>
-<meta name="description" content="普通离场沿当前航向逐渐改平。世界地图可选沿航线飞行或直接传送到目的地上空。">
+<link rel="icon" href="/favicon.svg"><title>Romeo Juliet One · 从 H01 机库出发 · RJ Airport 更新日志</title>
+<meta name="description" content="对比 H01 机库改造前后的实机画面，了解冷启动、库内照明、廊桥和飞行音量控制。">
 <style>
 :root{color-scheme:dark;--paper:#f6f1e8;--ink:#0d1924;--muted:#b0bfc8;--gold:#efbf71}
 *{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
@@ -36,9 +36,59 @@ section{scroll-margin-top:12px}.compare{position:relative;isolation:isolate;aspe
 </style>
 <header><strong>ROMEO JULIET ONE &nbsp; / &nbsp; FLIGHT LOG</strong><a href="/?fly">进入机场 ↗</a></header>
 <main>
-<section id="route-choice" class="lead">
+<section id="hangar" class="lead">
+<small class="date">2027.01.01 &nbsp; / &nbsp; 第三十批 &nbsp; · &nbsp; HANGAR 01</small>
+<h1>从 H01 机库出发</h1>
+<p>在起点列表搜索 <b>H01</b>，选 <b>Hangar H01</b>。飞机停在黄色中线上，机头朝向滑行道 C。拖动画面可以绕机查看。按 <kbd>K</kbd> 启动发动机，等转速稳定后，点 <b>Taxi to runway</b> 滑出机库。</p>
+<nav><a href="/?fly">选择飞机 ↗</a><a href="tutorial.html#hangar">从机库起步</a><a href="#instruments">上一批 · 飞行仪表</a></nav>
+<figure class="diff">
+<div class="compare" style="--edge:31%;aspect-ratio:1360/800">
+<img src="notes/rj30-hq-evening.jpg" width="1360" height="800" alt="黄昏的 H01 机库，国航 747-8 停在顶灯和钢桁架下">
+<img src="notes/rj30-old-evening.jpg" width="1360" height="800" alt="相同机位改造前的机库">
+<i aria-hidden="true"></i><input type="range" min="0" max="100" value="31" aria-label="拖动对比 H01 机库改造前后">
+</div>
+<figcaption><a href="notes/rj30-old-evening.jpg">更新前</a><span>H01 · 黄昏 · 拖动对比</span><a href="notes/rj30-hq-evening.jpg">更新后</a></figcaption>
+</figure>
+<p>抬头能看到钢桁架、照明排架和停在后墙的桥式吊车。红白线外留给检修梯、电源车和备件架。夜间，机头和机尾经过门槛时，会先后离开顶灯照明区。</p>
+<div class="duo">
+<figure><a href="notes/rj30-hq-entry.jpg"><img loading="lazy" src="notes/rj30-hq-entry.jpg" width="1360" height="800" alt="机库夜间顶灯在机身和地坪上的反射"></a><figcaption>从门轨看向后墙的六个工位</figcaption></figure>
+<figure><a href="notes/rj30-hq-aisle.jpg"><img loading="lazy" src="notes/rj30-hq-aisle.jpg" width="1360" height="800" alt="侧面安全通道、移动检修梯和地面器材"></a><figcaption>侧通道与检修设备</figcaption></figure>
+</div>
+<p>雨天从驾驶舱向外看，库外仍在下雨。滑出门槛后，风挡才会接到雨滴。Follow 会在库内给后墙和屋架留出空间，竖屏下也能看到 747 的两侧翼尖。</p>
+<p>靠桥时可以看到廊桥的转向轮组、伸缩支柱和对接端卷帘。航站楼窗后增加分层灯光，机位旁补齐服务门、防撞柱和步行通道。</p>
+<p>电台统一使用英文。点扬声器旁的音量条图标调整音量，每点一次加减键调整 5 个百分点。点扬声器静音，再点恢复。手机和 iPad 在 Tilt 下只保留校准按钮，切至 Stick 时展开摇杆。</p>
+</section>
+<section id="instruments">
+<small class="date">2027.01.01 &nbsp; / &nbsp; 第二十九批 &nbsp; · &nbsp; FLIGHT INSTRUMENTS</small>
+<h2>从油门到推力</h2>
+<p>在 09L 跑道试试把油门推到 35%。左上角的青绿色弧线随握柄移动，白色指针随后跟上，显示发动机响应。旁边依次是地速、俯仰角和相对机场标高的高度。</p>
+<nav><a href="/?fly">开始飞行 ↗</a><a href="tutorial.html#motion">触屏操作</a><a href="#motion">上一批 · 体感飞行</a></nav>
+<figure class="diff">
+<div class="compare" style="--edge:50%;aspect-ratio:1266/585">
+<img src="notes/rj29-tilt.png" width="1266" height="585" alt="新版国航 747-8 飞行仪表、带刻度的油门杆和体感控制">
+<img src="notes/rj28-tilt.png" width="1266" height="585" alt="上一版 747-8 体感飞行界面">
+<i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="拖动对比 09L 跑道上的两版飞行界面">
+</div>
+<figcaption><a href="notes/rj28-tilt.png">更新前</a><span>747-8 · 09L · 拖动对比</span><a href="notes/rj29-tilt.png">更新后</a></figcaption>
+</figure>
+<p>右侧的 Tilt 显示转向和俯仰输入，点 Re-centre 可重新校准。切换到 <a href="notes/rj29-stick.png">Stick 摇杆</a> 时，左侧油门仍可操作。小地图上方的数字显示当前航向。</p>
+<p>起飞后轻点 Gear，图标在收轮时变成琥珀色，完全收起后变成灰色。进近时再次放轮，等图标变为青绿色，便可确认起落架已放下。</p>
+</section>
+<section id="motion">
+<small class="date">2027.01.01 &nbsp; / &nbsp; 第二十八批 &nbsp; · &nbsp; FLIGHT CONTROLS</small>
+<h2>握稳手机，倾斜转弯</h2>
+<p>手机和 iPad 首次飞行默认使用 <b>Tilt</b>。选好飞机，按提示允许使用运动传感器。用平时玩游戏的姿势握稳，等右下角的 <b>Hold still</b> 变成 <b>Re-centre</b>。右侧压低一点就向右转，屏幕上缘朝自己倾斜就抬头。换了握姿，轻点 Re-centre 重新校准。</p>
+<nav><a href="/?fly">开始飞行 ↗</a><a href="tutorial.html#motion">触屏操作</a><a href="#route-choice">上一批 · 直飞离场</a></nav>
+<div class="duo">
+<figure><a href="notes/rj28-tilt.png"><img width="1266" height="585" src="notes/rj28-tilt.png" alt="国航 747-8 的体感操纵界面，左侧油门设为 35%，右下角黄色标记居中"></a><figcaption>Tilt · 左手推油门，右下角的小飞机指示操纵方向。Hard 松手后保持当前油门，白色刻线跟随发动机响应。</figcaption></figure>
+<figure><a href="notes/rj28-multi.png"><img width="1266" height="585" src="notes/rj28-multi.png" alt="切换到右手摇杆，同时用左手调节推力"></a><figcaption>Stick · 右手向下拉抬头，向上推低头。没有运动权限或读不到数据时会切回摇杆。点 Tilt 可以重试。</figcaption></figure>
+</div>
+<p>Hard 冲出跑道后可以自己收油、刹车、转向或继续起飞。草地和水面会增加滑行阻力，接地后不会被送回跑道。需要协助时仍可以主动选择自动滑行。</p>
+<p>晴天进近时，能更早辨认跑道入口和两侧航站楼。747-8 的各款涂装共用新打磨的驾驶舱，补上了遮光板缝线、窗柱扶手、驾驶盘握把和旋钮纹理。起点、地图和回放都换上了与飞行界面一致的选择菜单。</p>
+</section>
+<section id="route-choice">
 <small class="date">2026.12.31 &nbsp; / &nbsp; 第二十七批 &nbsp; · &nbsp; DEPARTURE &amp; NAVIGATION</small>
-<h1>直飞离场，自选航线</h1>
+<h2>直飞离场，自选航线</h2>
 <p>从 09L 抬轮，看到高度持续增加后松开俯仰键，按 <kbd>G</kbd> 收轮。Easy 和 Medium 会沿起飞航向继续爬升，接近跑道上方约 <b>500 英尺</b> 时逐渐放平机头。短按方向键可以修正航向，松开后沿新航向飞行。Hard 的俯仰、油门和转向仍由你掌握。</p>
 <nav><a href="/?fly">开始飞行 ↗</a><a href="tutorial.html">飞行教程</a><a href="#archipelago">上一批 · 群岛飞行图</a></nav>
 <div class="duo">
@@ -175,7 +225,7 @@ section{scroll-margin-top:12px}.compare{position:relative;isolation:isolate;aspe
 <figure><a href="notes/radio-ground.jpg"><img loading="lazy" src="notes/radio-ground.jpg" width="1440" height="802" alt="G16　·　从 747-8 左座看推出，地面指令经 A、U1 前往 09L。"></a><figcaption>G16　·　从 747-8 左座看推出，地面指令经 A、U1 前往 09L。</figcaption></figure>
 <figure><a href="notes/radio-tower.jpg"><img loading="lazy" src="notes/radio-tower.jpg" width="1440" height="802" alt="29R　·　塔台视角，机组复诵起飞许可。"></a><figcaption>29R　·　塔台视角，机组复诵起飞许可。</figcaption></figure>
 </div>
-<p class="explain">试听来自游戏的无线电音频通道。试飞时打开声音，选择 29R，按 Enter 起飞。也可以从 G16 开始，按 K 启动，等发动机就绪后按 R 申请滑行。游戏根据浏览器语言选择中文或英文，关闭声音仍可看字幕。</p>
+<p class="explain">试听来自游戏的无线电音频通道。试飞时打开声音，选择 29R，按 Enter 起飞。也可以从 G16 开始，按 K 启动，等发动机就绪后按 R 申请滑行。塔台、地面和机组之间统一使用英文通话，关闭声音仍可看英文字幕。</p>
 </section>
 <section id="turns">
 <small class="date">2026.12.30 &nbsp; / &nbsp; 第十九批 &nbsp; · &nbsp; 29L</small>

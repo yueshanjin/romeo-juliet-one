@@ -22,8 +22,8 @@
   <link rel="preload" as="font" type="font/woff2" href="/fonts/amatic-sc-latin-700-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/fonts/nunito-latin-wght-normal.woff2" crossorigin>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Romeo Juliet One","url":"https://fly.robertjin.com/","description":"Fly a 747-8 from runway 09L, explore the islands, and bring it home. Start with a guided flight or take full manual control.","genre":"Flight simulation","gamePlatform":"Web browser","image":"https://fly.robertjin.com/og.jpg","author":{"@type":"Person","name":"Robert Jin","url":"https://robertjin.com/"}}</script>
-  <script type="module" crossorigin src="/assets/index-K-mLU66H.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-BAuElsel.css">
+  <script type="module" crossorigin src="/assets/index-DSxfYxHo.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DKBliFlg.css">
 </head>
 <body class="flight-site">
   <a class="skip" href="#lite">Skip to flight guide</a>
@@ -100,12 +100,16 @@
       
       <img class="rj-mark" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20128%20112'%20role='img'%20aria-label='Romeo%20Juliet%20One'%3e%3cpath%20fill='%23fffaf0'%20d='M126%202C131%208%20123%2017.75%20112%2026L24%2092%200%2078%208%2072%2024%2074%2052%2049%200%2027%2012%2018%2080%2028%20100%2013C111%204.75%20121%20-3%20126%202Z'/%3e%3cpath%20fill='%23ffc461'%20d='M24%20100%2048%2082%2042.5%20104.125%2032%20112ZM68%2067%20100%2043H115L101.5%2097%2081.5%20112%2092.5%2068%2062.5%2090.5Z'/%3e%3c/svg%3e" alt="" width="64" height="56"></button>
     <nav class="hud-actions" aria-label="World controls">
-      <button class="chip icon" id="btn-help" aria-label="Controls (I)" title="Controls (I)" aria-expanded="false" aria-controls="help"><b class="i-glyph">i</b></button>
+      <button class="chip icon" id="btn-help" aria-label="Controls (I)" title="Controls (I)" aria-expanded="false" aria-controls="help"><b class="i-glyph">i</b>
+        <svg class="flight-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h4m4 0h10M3 12h10m4 0h4M3 19h6m4 0h8"/><circle cx="9" cy="5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="19" r="2"/></svg>
+      </button>
       <button class="chip icon" id="btn-views" type="button" aria-label="Camera views (V)" title="Camera views (V)" aria-expanded="false" aria-controls="views" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h3l1.7-2.8h6.6L17 6.5h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4.1"/></svg>
       </button>
-      <button class="chip" id="btn-switch" aria-label="Switch vehicle (M)" aria-expanded="false" aria-controls="switcher">Vehicles</button>
-      <button class="chip" id="btn-map" aria-label="Places">Places</button>
+      <button class="chip" id="btn-switch" aria-label="Switch vehicle (M)" aria-expanded="false" aria-controls="switcher" title="Vehicles (M)">
+        <svg class="flight-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 8V4c0-3.8 3-3.8 3 0v4l8.5 5v2l-8.5-2.5v5.3l3.1 2v1.6L12 20.3l-4.6 1.1v-1.6l3.1-2v-5.3L2 15v-2Z"/></svg>Vehicles</button>
+      <button class="chip" id="btn-map" aria-label="Places" title="Places">
+        <svg class="flight-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 5 6.4-2 6.2 2 6.4-2v16l-6.4 2-6.2-2-6.4 2Z M8.9 3v16m6.2-14v16"/></svg>Places</button>
       <button class="chip icon" id="btn-mood" aria-label="Time and weather (N)" title="Daylight, rain, sunset and midnight (N)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
       </button>
@@ -115,7 +119,7 @@
       <button class="chip icon" id="btn-sound" aria-label="Sound off" title="Sound">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.8a7.6 7.6 0 0 1 0 10.4"/></svg>
       </button>
-      <button class="chip" id="btn-lite">Guide</button>
+      <button class="chip" id="btn-lite">Guide<svg class="flight-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C9 3 5.5 3 2 3.8v15c3.5-.8 7-.8 10 1.2 3-2 6.5-2 10-1.2v-15C18.5 3 15 3 12 5Zm0 0v15"/></svg></button>
     </nav>
   </header>
   <section id="views" class="help" role="dialog" aria-label="Camera views" hidden>
@@ -161,7 +165,7 @@
       <path d="M19 71A43 43 0 1 1 101 71" pathLength="100" class="speed-ticks"/>
     </svg>
     <strong>0</strong><small>km/h</small>
-    <button type="button" id="race-button" aria-haspopup="dialog">Multiplayer</button>
+    <button type="button" id="race-button" title="Multiplayer (U)" aria-keyshortcuts="U" aria-haspopup="dialog">Multiplayer</button>
     <button type="button" id="recover" title="Recover car (R)" aria-keyshortcuts="R">↻ Recover</button>
     <button type="button" id="assist" title="Cycle driving assist (Y)" aria-keyshortcuts="Y">Assist · High</button>
   </div>
@@ -199,8 +203,18 @@
   <aside id="pilot-card" aria-label="Flight instruments" hidden>
     <div class="pilot-head"><strong id="pilot-mode"></strong><span id="pilot-cue"></span></div>
     <div class="pilot-values">
-      <span>Thrust<b></b><i class="lever-rail"><i id="lever-fill"></i></i></span>
-      <span>Speed · kt<b></b></span><span>Pitch<b></b></span><span>Ft AFE<b></b></span>
+      <span class="thrust-dial">
+        <svg viewBox="0 0 88 66" aria-hidden="true">
+          <path class="thrust-ticks" d="M7 62.2l-3 1.4M3.2 46.4l-1.5.1M5.9 30.4l-1.4-.6M14.7 16.7l-1-1.1M28.1 7.4l-.6-1.4M44 4.2V1M59.9 7.4l.6-1.4M73.3 16.7l1-1.1M82.1 30.4l1.4-.6M84.8 46.4l1.5.1M81 62.2l3 1.4"/>
+          <path class="thrust-track" pathLength="100" d="M11.37 60.21a36 36 0 1 1 65.26 0"/>
+          <path id="lever-fill" pathLength="100" d="M11.37 60.21a36 36 0 1 1 65.26 0"/>
+          <path id="engine-mark" d="M39 2h10l-4 10v3h-2v-3Z"/>
+        </svg>
+        Thrust<b></b>
+      </span>
+      <span title="Ground speed in knots">GS <small>kt</small><b></b></span>
+      <span title="Pitch angle">Pitch<b></b></span>
+      <span title="Height above field elevation in feet">AFE <small>ft</small><b></b></span>
     </div>
     <div id="flight-systems" role="group" aria-label="High lift and deceleration" hidden>
       <div class="flap-control">
@@ -307,8 +321,10 @@
         <dt>L</dt><dd>Request a guided landing.</dd>
         <dt>V &nbsp; / &nbsp; I</dt><dd>Choose a camera or see all controls.</dd>
       </dl>
+      <h2>Phone and tablet</h2>
+      <p>Allow motion for Tilt. Hold your device still and tap Re-centre at a comfortable angle. Lower one side to bank. Tilt the top edge toward you to pitch up. Select Stick for touch steering. Drag the left lever to change thrust.</p>
       <h2>Medium and Hard</h2>
-      <p>Medium helps with power and pitch when you release the controls. In Hard, the throttle stays where you set it and you fly the approach. Both modes offer auto taxi on the ground.</p>
+      <p>Medium helps with power and pitch when you release the controls. In Hard, the throttle stays where you set it and you fly the approach. Leaving the runway keeps you in control. Steer back, brake or take off again. Both modes offer auto taxi on the ground.</p>
       <dl>
         <dt>R &nbsp; T</dt><dd>Auto taxi to the runway or a stand. Steer or brake to take over.</dd>
         <dt>W &nbsp; S</dt><dd>Raise or lower thrust. A and D make finer changes.</dd>
@@ -323,6 +339,15 @@
     </div>
   </template>
   <noscript><style>#intro{display:none}</style><p>Enable JavaScript to fly Romeo Juliet One. <a href="/airport/tutorial.html">Flight guide</a></p></noscript>
-  <aside id="map-credit" hidden><a id="geo-source" href="/atlas/deltas/README.txt" target="_blank" rel="noopener">OpenFreeMap · OpenMapTiles</a> · <a id="geo-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></aside>
+  <aside id="map-credit" hidden>
+    <button id="map-info" type="button" aria-expanded="false" aria-controls="map-sources" aria-label="Map credits" title="Map credits">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg>
+    </button>
+    <div id="map-sources" hidden>
+      <a id="geo-source" href="/atlas/deltas/README.txt" target="_blank" rel="noopener">OpenFreeMap · OpenMapTiles</a>
+      <a id="geo-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+      <a href="/credits.md" target="_blank" rel="noopener">Model Credits ↗</a>
+    </div>
+  </aside>
 </body>
 </html>
