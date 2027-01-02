@@ -2,8 +2,9 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="/favicon.svg"><title>Romeo Juliet One · 从 H01 机库出发 · RJ Airport 更新日志</title>
-<meta name="description" content="对比 H01 机库改造前后的实机画面，了解冷启动、库内照明、廊桥和飞行音量控制。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg"><title>Romeo Juliet One · 从机头到翼尖，都在焦内 · RJ Airport 更新日志</title>
+<meta name="description" content="拖动对比国泰 A350 近景和海上进近的实机画面，查看机身反光、镜头对焦和远景能见度的变化。">
 <style>
 :root{color-scheme:dark;--paper:#f6f1e8;--ink:#0d1924;--muted:#b0bfc8;--gold:#efbf71}
 *{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
@@ -33,12 +34,36 @@ section{scroll-margin-top:12px}.compare{position:relative;isolation:isolate;aspe
 .replay-angles{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 22px;max-width:975px}.replay-angles a{color:#e6ecf1;background:#182838;padding:6px 12px;font-size:14px;line-height:1.6;border-radius:6px;text-decoration:none}.replay-angles a:hover{box-shadow:0 0 0 1px #8897a7 inset}.replay-angles a[aria-current]{color:#101e2c;background:var(--gold)}.replay-angles a:focus-visible{outline:2px solid #fff;outline-offset:3px}#seat-caption{min-height:3.6em}
 @media(max-width:720px){.replay-angles a{padding:5px 9px;font-size:13px}.replay-angles{gap:5px}}
 .duo video{display:block;width:100%;aspect-ratio:1440/802;background:#142838}
+#focus h1 span{display:inline-block}#focus nav+.diff{margin:24px 0 36px}
 </style>
 <header><strong>ROMEO JULIET ONE &nbsp; / &nbsp; FLIGHT LOG</strong><a href="/?fly">进入机场 ↗</a></header>
 <main>
+<section id="focus" class="lead">
+<small class="date">2027.01.02 &nbsp; / &nbsp; 第三十一批 &nbsp; · &nbsp; IN FOCUS</small>
+<h1><span>从机头到翼尖，</span><span>都在焦内</span></h1>
+<p>在跟随视角下，把镜头转到飞机斜前方并拉近。景深会随拍摄角度和机身尺寸调整，让风挡、舷窗和翼尖同时保持清晰。国泰 A350 的机头反光现在更连贯，风挡上方的三角亮斑和舷窗下方的色差也已消除。</p>
+<nav><a href="/?fly">选择飞机 ↗</a><a href="#hangar">上一批 · H01 机库</a></nav>
+<figure class="diff">
+<div class="compare" style="--edge:40%;aspect-ratio:1480/700">
+<img src="notes/rj31-release-view.jpg" width="1480" height="700" alt="斜前方近看国泰 A350，风挡清晰，机身光影连续">
+<img src="notes/rj31-original-view.jpg" width="1480" height="700" alt="同机位修复前，机头失焦，风挡上方可见三角亮斑">
+<i aria-hidden="true"></i><input type="range" min="0" max="100" value="40" aria-label="拖动对比国泰 A350 的对焦和机身反光">
+</div>
+<figcaption><a href="notes/rj31-original-view.jpg">更新前</a><span>国泰 A350 · 拖动对比</span><a href="notes/rj31-release-view.jpg">更新后</a></figcaption>
+</figure>
+<p>飞行时，远景完全隐入雾中的距离缩短了 <b>27%</b>。从海上进近时，远处的航站楼会逐渐融入天际线。飞到距跑道入口约 <b>1.85 公里</b> 的练习起点时，入口标线和灯光保留原有的对比度。</p>
+<figure class="diff">
+<div class="compare" style="--edge:50%;aspect-ratio:1480/700">
+<img loading="lazy" src="notes/rj31-release-far.jpg" width="1480" height="700" alt="海上进近，远处建筑隐入薄雾，跑道入口仍可辨认">
+<img loading="lazy" src="notes/rj31-original-far.jpg" width="1480" height="700" alt="原有能见度下，从同一位置望向跑道">
+<i aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="拖动对比海上进近时的远景能见度">
+</div>
+<figcaption><a href="notes/rj31-original-far.jpg">更新前</a><span>海上进近 · 拖动对比</span><a href="notes/rj31-release-far.jpg">更新后</a></figcaption>
+</figure>
+</section>
 <section id="hangar" class="lead">
 <small class="date">2027.01.01 &nbsp; / &nbsp; 第三十批 &nbsp; · &nbsp; HANGAR 01</small>
-<h1>从 H01 机库出发</h1>
+<h2>从 H01 机库出发</h2>
 <p>在起点列表搜索 <b>H01</b>，选 <b>Hangar H01</b>。飞机停在黄色中线上，机头朝向滑行道 C。拖动画面可以绕机查看。按 <kbd>K</kbd> 启动发动机，等转速稳定后，点 <b>Taxi to runway</b> 滑出机库。</p>
 <nav><a href="/?fly">选择飞机 ↗</a><a href="tutorial.html#hangar">从机库起步</a><a href="#instruments">上一批 · 飞行仪表</a></nav>
 <figure class="diff">
